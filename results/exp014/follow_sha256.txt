@@ -1,0 +1,3 @@
+5842be50d42c0538a8b39f18004b52ba53ac7f47bef1404c2de315b4fbe7cc9a  experiments/follow014.py
+b44dcb148a2ded1be4053a33fef81159010748981162a3f0a1f2735e84e7c476  results/exp014/FOLLOWUP.md
+e56e575ceca75851a48dc3ef2b21a2d29436efdab5d82d8b4f4edc8a6dac8ddb  results/exp014/weights.npz

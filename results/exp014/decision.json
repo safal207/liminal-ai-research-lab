@@ -1,0 +1,74 @@
+{
+  "phase": 140,
+  "branch": "B2",
+  "ids": [
+    "full",
+    "B",
+    "B1",
+    "B2",
+    "B21",
+    "B22"
+  ],
+  "ranks": [
+    {
+      "config": "full",
+      "score": 0.6447455508119052,
+      "individual_ratio": 0.9696733779752662,
+      "post_shift_ratio": 1.0,
+      "violation": 0.0,
+      "feasible": true
+    },
+    {
+      "config": "B",
+      "score": 0.5665407357450245,
+      "individual_ratio": 0.9798806250056088,
+      "post_shift_ratio": 1.2336944839080848,
+      "violation": 0.18369448390808474,
+      "feasible": false
+    },
+    {
+      "config": "B1",
+      "score": 0.5832288382005909,
+      "individual_ratio": 0.9699988064514078,
+      "post_shift_ratio": 1.1570938245012945,
+      "violation": 0.10709382450129445,
+      "feasible": false
+    },
+    {
+      "config": "B2",
+      "score": 0.6301974197696637,
+      "individual_ratio": 0.9775242246881706,
+      "post_shift_ratio": 1.0408119176505621,
+      "violation": 0.0,
+      "feasible": true
+    },
+    {
+      "config": "B21",
+      "score": 0.6383277624604813,
+      "individual_ratio": 0.9791464874639196,
+      "post_shift_ratio": 1.0020318260905237,
+      "violation": 0.0,
+      "feasible": true
+    },
+    {
+      "config": "B22",
+      "score": 0.6365634585863278,
+      "individual_ratio": 0.96783684827038,
+      "post_shift_ratio": 1.0367332477591444,
+      "violation": 0.0,
+      "feasible": true
+    }
+  ],
+  "winner": "B2",
+  "training_positions": 147456,
+  "hashes": {
+    "experiments/exp013.py": "63b808a28fe6a523322d2cd5ba11b521cd0ca50b46cee2bd48c15cc19ffe117c",
+    "experiments/edges014.py": "f2f7de79be11a60c47a4a6e5472191b4c8bcd3d20da70c6b99aa2bddb0378bf8",
+    "experiments/train014.py": "75190b8c79d0086817817d1af7f786b13efe7647764c61248999934e203bbefa",
+    "experiments/tiny014.py": "22c183abd1f8dc6001d7ef4fbe7f4f3a429defa0b494d3dadf7587bcab18832d",
+    "results/exp014/PROTOCOL.md": "762397fb5cf57aa22805c7b7f0361d02701eae18629a543b345c56670ea01a63",
+    "results/exp014/weights.npz": "e56e575ceca75851a48dc3ef2b21a2d29436efdab5d82d8b4f4edc8a6dac8ddb",
+    "results/exp014/development.csv": "c2b93739862ee371f505d4df9c51cb433a93bd5a3d292ffecf4b738b82a5af51",
+    "results/exp014/training.csv": "2750a2d742d4cad77050dea5fcb87d37f02320581e35e866a622ad8b66d6375b"
+  }
+}

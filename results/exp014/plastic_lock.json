@@ -1,0 +1,9 @@
+{
+  "experiments/plastic014.py": "1dac46ba4a669191438393996a0a83ca962c0527d7bbfaeebb7f97bfb0573586",
+  "experiments/tiny014.py": "22c183abd1f8dc6001d7ef4fbe7f4f3a429defa0b494d3dadf7587bcab18832d",
+  "experiments/edges014.py": "f2f7de79be11a60c47a4a6e5472191b4c8bcd3d20da70c6b99aa2bddb0378bf8",
+  "experiments/exp013.py": "63b808a28fe6a523322d2cd5ba11b521cd0ca50b46cee2bd48c15cc19ffe117c",
+  "results/exp014/plastic_weights.npz": "f6fba55a33d5f48f27211e3b115c02ced4ebfd10751b514063139a1710e65fef",
+  "results/exp014/plastic_training.csv": "7730f4d943c92596aa911d996af380942fa718f4d6e86f20d9811cecf05a29c6",
+  "results/exp014/PLASTICITY.md": "fe45f02e4c75cd6a3d83b28b5e4abdf65da15e7c62f234b26090aa358bc3a2f2"
+}
