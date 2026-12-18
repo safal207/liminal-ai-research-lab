@@ -1,0 +1,153 @@
+{
+  "tested": [
+    "full",
+    "A",
+    "B",
+    "A1",
+    "A2",
+    "A21",
+    "A22"
+  ],
+  "path": [
+    {
+      "depth": 1,
+      "compared": [
+        "A",
+        "B"
+      ],
+      "winner": "A",
+      "metrics": [
+        {
+          "config": "A",
+          "score": 0.7391855930583563,
+          "individual_ratio": 0.9725468892087216,
+          "post_shift_ratio": 0.97566823698023,
+          "violation": 0.0,
+          "feasible": true
+        },
+        {
+          "config": "B",
+          "score": 0.5674227337509195,
+          "individual_ratio": 0.9777498778014286,
+          "post_shift_ratio": 1.2264446909432476,
+          "violation": 0.17644469094324755,
+          "feasible": false
+        }
+      ]
+    },
+    {
+      "depth": 2,
+      "compared": [
+        "A1",
+        "A2"
+      ],
+      "winner": "A2",
+      "metrics": [
+        {
+          "config": "A1",
+          "score": 0.7421780674536441,
+          "individual_ratio": 0.9732374903601556,
+          "post_shift_ratio": 0.97106229893975,
+          "violation": 0.0,
+          "feasible": true
+        },
+        {
+          "config": "A2",
+          "score": 0.6431280145907764,
+          "individual_ratio": 0.9694461758230882,
+          "post_shift_ratio": 1.0059029290675836,
+          "violation": 0.0,
+          "feasible": true
+        }
+      ]
+    },
+    {
+      "depth": 3,
+      "compared": [
+        "A21",
+        "A22"
+      ],
+      "winner": "A22",
+      "metrics": [
+        {
+          "config": "A21",
+          "score": 0.6558209818351011,
+          "individual_ratio": 0.9698920841679017,
+          "post_shift_ratio": 1.0,
+          "violation": 0.0,
+          "feasible": true
+        },
+        {
+          "config": "A22",
+          "score": 0.6336220441755946,
+          "individual_ratio": 0.9694461758230882,
+          "post_shift_ratio": 1.0059029290675836,
+          "violation": 0.0,
+          "feasible": true
+        }
+      ]
+    }
+  ],
+  "winner": "A22",
+  "disabled": [
+    "graph_ema"
+  ],
+  "ranking": [
+    {
+      "config": "full",
+      "score": 0.6464092563195682,
+      "individual_ratio": 0.9698920841679017,
+      "post_shift_ratio": 1.0,
+      "violation": 0.0,
+      "feasible": true
+    },
+    {
+      "config": "A",
+      "score": 0.7391855930583563,
+      "individual_ratio": 0.9725468892087216,
+      "post_shift_ratio": 0.97566823698023,
+      "violation": 0.0,
+      "feasible": true
+    },
+    {
+      "config": "B",
+      "score": 0.5674227337509195,
+      "individual_ratio": 0.9777498778014286,
+      "post_shift_ratio": 1.2264446909432476,
+      "violation": 0.17644469094324755,
+      "feasible": false
+    },
+    {
+      "config": "A1",
+      "score": 0.7421780674536441,
+      "individual_ratio": 0.9732374903601556,
+      "post_shift_ratio": 0.97106229893975,
+      "violation": 0.0,
+      "feasible": true
+    },
+    {
+      "config": "A2",
+      "score": 0.6431280145907764,
+      "individual_ratio": 0.9694461758230882,
+      "post_shift_ratio": 1.0059029290675836,
+      "violation": 0.0,
+      "feasible": true
+    },
+    {
+      "config": "A21",
+      "score": 0.6558209818351011,
+      "individual_ratio": 0.9698920841679017,
+      "post_shift_ratio": 1.0,
+      "violation": 0.0,
+      "feasible": true
+    },
+    {
+      "config": "A22",
+      "score": 0.6336220441755946,
+      "individual_ratio": 0.9694461758230882,
+      "post_shift_ratio": 1.0059029290675836,
+      "violation": 0.0,
+      "feasible": true
+    }
+  ]
+}
