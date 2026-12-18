@@ -1,0 +1,2 @@
+# Serialization-only amendment
+First development run completed the deterministic path A → A2 → A22 but failed to serialize the NumPy boolean feasibility flag to JSON. Holdout generation had not begun. The sole source change adds a NumPy scalar JSON conversion at path-lock serialization; no model, ranking, protocol, data seed or threshold changed. Retained initial hashes in initial_sha256.txt; frozen_sha256.txt records the amended source and unchanged protocol. Development re-run must select the identical path before holdout.
