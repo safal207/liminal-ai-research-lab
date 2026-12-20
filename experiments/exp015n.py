@@ -211,7 +211,7 @@ def load():
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--out",type=Path,default=Path("exp015l-output"))
+    p.add_argument("--out",type=Path,default=Path("exp015n-output"))
     p.add_argument("--self-test",action="store_true")
     args = p.parse_args()
     frozen = load()
