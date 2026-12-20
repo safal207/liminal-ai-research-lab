@@ -1,0 +1,63 @@
+name: Reproduce EXP-015R
+
+on:
+  push:
+    branches:
+      - research/exp015r-adaptive-sensitivity
+    paths:
+      - .github/workflows/exp015r.yml
+      - experiments/exp015r.py
+      - experiments/verify_exp015r.py
+      - experiments/audit_exp015r.py
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12.16"
+      - name: Install the numerical dependency
+        run: |
+          python --version
+          python -m pip install --only-binary=:all: numpy==2.3.5
+          sha256sum -c results/exp015r/FROZEN.sha256
+      - name: Audit the committed phase summaries by interval
+        run: |
+          python -B experiments/audit_exp015r.py > timeline.csv
+          if [ -f results/exp015r/timeline.csv ]
+          then
+            cmp timeline.csv results/exp015r/timeline.csv
+          fi
+          echo BEGIN-R-timeline.csv
+          cat timeline.csv
+          echo END-R-timeline.csv
+      - name: Run twice on identical seeds
+        run: |
+          python -B experiments/exp015r.py --out r1 &
+          first=$!
+          python -B experiments/exp015r.py --out r2 > r2.log &
+          second=$!
+          wait "$first"
+          wait "$second"
+      - name: Verify the committed archive against both replays
+        run: python -B experiments/verify_exp015r.py r1 r2
+      - uses: actions/upload-artifact@v6
+        with:
+          name: exp015r-replay
+          path: |
+            r1/*.csv
+            timeline.csv
+          retention-days: 7
+          if-no-files-found: error
