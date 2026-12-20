@@ -8,6 +8,7 @@ on:
       - .github/workflows/exp015r.yml
       - experiments/exp015r.py
       - experiments/verify_exp015r.py
+      - experiments/audit_exp015r.py
 
 permissions:
   contents: read
@@ -21,17 +22,27 @@ jobs:
       OMP_NUM_THREADS: "1"
       PYTHONUNBUFFERED: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
+          python-version: "3.12.16"
       - name: Install the numerical dependency
         run: |
           python --version
           python -m pip install --only-binary=:all: numpy==2.3.5
           sha256sum -c results/exp015r/FROZEN.sha256
+      - name: Audit the committed phase summaries by interval
+        run: |
+          python -B experiments/audit_exp015r.py > timeline.csv
+          if [ -f results/exp015r/timeline.csv ]
+          then
+            cmp timeline.csv results/exp015r/timeline.csv
+          fi
+          echo BEGIN-R-timeline.csv
+          cat timeline.csv
+          echo END-R-timeline.csv
       - name: Run twice on identical seeds
         run: |
           python -B experiments/exp015r.py --out r1 &
@@ -40,29 +51,13 @@ jobs:
           second=$!
           wait "$first"
           wait "$second"
-          for name in activity phases summary trajectory
-          do
-            cmp "r1/$name.csv" "r2/$name.csv"
-          done
-      - name: Recompute and verify the archive
-        run: |
-          dst=results/exp015r
-          if [ ! -f "$dst/OUTPUTS.sha256" ]
-          then
-            cp r1/activity.csv r1/summary.csv "$dst/"
-            (cd r1 && sha256sum *.csv) > "$dst/OUTPUTS.sha256"
-            python -B experiments/verify_exp015r.py --phases r1 "$dst/phases.csv"
-          fi
-          python -B experiments/verify_exp015r.py r1 r2
-          for name in OUTPUTS.sha256 activity.csv phases.csv summary.csv
-          do
-            echo "BEGIN-R-$name"
-            cat "$dst/$name"
-            echo "END-R-$name"
-          done
-      - uses: actions/upload-artifact@v4
+      - name: Verify the committed archive against both replays
+        run: python -B experiments/verify_exp015r.py r1 r2
+      - uses: actions/upload-artifact@v6
         with:
           name: exp015r-replay
-          path: r1/*.csv
+          path: |
+            r1/*.csv
+            timeline.csv
           retention-days: 7
           if-no-files-found: error
