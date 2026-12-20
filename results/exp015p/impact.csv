@@ -1,0 +1,4 @@
+mode,level,steps,different_sets,different_memberships,different_widths,different_starts,different_updates
+mixed,original,176000,160,320,320,2,4
+fixed,original,176000,3220,6672,6216,128,322
+moving,original,176000,4716,10064,9264,247,598
