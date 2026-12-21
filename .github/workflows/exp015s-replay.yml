@@ -1,0 +1,57 @@
+name: EXP-015S paired replay
+on:
+  push:
+    branches: [research/exp015s-sensitivity-recovery]
+    paths:
+      - .github/workflows/exp015s-replay.yml
+      - experiments/exp015s.py
+      - experiments/observe_exp015s.py
+      - results/exp015s/FROZEN.sha256
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12.16"
+      - name: Check inputs and historical observer
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.3.5
+          sha256sum -c results/exp015s/FROZEN.sha256
+          python -B experiments/observe_exp015s.py original.csv
+          cmp original.csv results/exp015s/diagnosis.csv
+      - name: Two runs on identical new inputs
+        run: |
+          python -B experiments/exp015s.py --out a &
+          first=$!
+          python -B experiments/exp015s.py --out b > b.log &
+          second=$!
+          wait "$first"
+          wait "$second"
+          for name in events seeds observer
+          do
+            cmp "a/$name.csv" "b/$name.csv"
+          done
+          (cd a && sha256sum *.csv) | tee OUTPUTS.sha256
+          if [ -f results/exp015s/OUTPUTS.sha256 ]
+          then
+            cmp OUTPUTS.sha256 results/exp015s/OUTPUTS.sha256
+          fi
+      - uses: actions/upload-artifact@v6
+        with:
+          name: exp015s-replay
+          path: |
+            a/*.csv
+            OUTPUTS.sha256
+          retention-days: 7
+          if-no-files-found: error
