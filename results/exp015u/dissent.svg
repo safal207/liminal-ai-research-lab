@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="570" viewBox="0 0 1080 570">
+<title>EXP-015U. Вклад трёх видов разногласий в изменение ошибки</title>
+<rect width="1080" height="570" fill="white"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="38" y="45" text-anchor="start" font-size="29" fill="#14324b" font-weight="700">В каких спорах снизилась ошибка прогноза</text>
+<text x="38" y="80" text-anchor="start" font-size="18" fill="#465f74" font-weight="400">Сравнение с общей историей доверия · смены каждые 20 шагов · исходный контраст</text>
+<text x="38" y="130" text-anchor="start" font-size="16" fill="#465f74" font-weight="600">В меньшинстве</text>
+<text x="316" y="130" text-anchor="end" font-size="16" fill="#465f74" font-weight="600">Шагов</text>
+<text x="625" y="130" text-anchor="middle" font-size="16" fill="#465f74" font-weight="600">Вклад в снижение MSE, п. п.</text>
+<text x="1038" y="130" text-anchor="end" font-size="16" fill="#465f74" font-weight="600">Оценка</text>
+<rect x="22" y="350" width="1036" height="63" rx="8" fill="#ecf6f5"/>
+<path d="M355.00 150L355.00 416" stroke="#d8e2eb" stroke-width="1"/>
+<text x="355.0" y="442" text-anchor="middle" font-size="15" fill="#465f74" font-weight="400">−0,2</text>
+<path d="M445.00 150L445.00 416" stroke="#465f74" stroke-width="1.6"/>
+<text x="445" y="442" text-anchor="middle" font-size="15" fill="#465f74" font-weight="400">0</text>
+<path d="M535.00 150L535.00 416" stroke="#d8e2eb" stroke-width="1"/>
+<text x="535.0" y="442" text-anchor="middle" font-size="15" fill="#465f74" font-weight="400">0,2</text>
+<path d="M625.00 150L625.00 416" stroke="#d8e2eb" stroke-width="1"/>
+<text x="625.0" y="442" text-anchor="middle" font-size="15" fill="#465f74" font-weight="400">0,4</text>
+<path d="M715.00 150L715.00 416" stroke="#d8e2eb" stroke-width="1"/>
+<text x="715.0" y="442" text-anchor="middle" font-size="15" fill="#465f74" font-weight="400">0,6</text>
+<path d="M805.00 150L805.00 416" stroke="#d8e2eb" stroke-width="1"/>
+<text x="805.0" y="442" text-anchor="middle" font-size="15" fill="#465f74" font-weight="400">0,8</text>
+<path d="M895.00 150L895.00 416" stroke="#d8e2eb" stroke-width="1"/>
+<text x="895" y="442" text-anchor="middle" font-size="15" fill="#465f74" font-weight="400">1</text>
+<text x="38" y="184" text-anchor="start" font-size="18" fill="#14324b" font-weight="500">Внутренний</text>
+<text x="316" y="184" text-anchor="end" font-size="18" fill="#14324b" font-weight="500">1 503</text>
+<path d="M428.93 178L518.41 178" stroke="#14324b" stroke-width="3"/>
+<path d="M428.93 172L428.93 184" stroke="#14324b" stroke-width="2"/>
+<path d="M518.41 172L518.41 184" stroke="#14324b" stroke-width="2"/>
+<circle cx="473.43" cy="178" r="7" stroke="white" stroke-width="1.5" fill="#14324b"/>
+<text x="1038" y="184" text-anchor="end" font-size="20" fill="#14324b" font-weight="700">+0,063</text>
+<text x="38" y="252" text-anchor="start" font-size="18" fill="#007267" font-weight="500">Внешний</text>
+<text x="316" y="252" text-anchor="end" font-size="18" fill="#007267" font-weight="500">4 081</text>
+<path d="M691.29 246L779.44 246" stroke="#007267" stroke-width="3"/>
+<path d="M691.29 240L691.29 252" stroke="#007267" stroke-width="2"/>
+<path d="M779.44 240L779.44 252" stroke="#007267" stroke-width="2"/>
+<circle cx="734.24" cy="246" r="7" stroke="white" stroke-width="1.5" fill="#007267"/>
+<text x="1038" y="252" text-anchor="end" font-size="20" fill="#007267" font-weight="700">+0,643</text>
+<text x="38" y="320" text-anchor="start" font-size="18" fill="#14324b" font-weight="500">На границе</text>
+<text x="316" y="320" text-anchor="end" font-size="18" fill="#14324b" font-weight="500">4 618</text>
+<path d="M400.38 314L462.25 314" stroke="#14324b" stroke-width="3"/>
+<path d="M400.38 308L400.38 320" stroke="#14324b" stroke-width="2"/>
+<path d="M462.25 308L462.25 320" stroke="#14324b" stroke-width="2"/>
+<circle cx="431.29" cy="314" r="7" stroke="white" stroke-width="1.5" fill="#14324b"/>
+<text x="1038" y="320" text-anchor="end" font-size="20" fill="#14324b" font-weight="700">−0,030</text>
+<text x="38" y="387" text-anchor="start" font-size="18" fill="#007267" font-weight="700">Все споры</text>
+<text x="316" y="387" text-anchor="end" font-size="18" fill="#007267" font-weight="700">10 202</text>
+<path d="M677.41 381L822.72 381" stroke="#007267" stroke-width="3"/>
+<path d="M677.41 375L677.41 387" stroke="#007267" stroke-width="2"/>
+<path d="M822.72 375L822.72 387" stroke="#007267" stroke-width="2"/>
+<circle cx="748.95" cy="381" r="7" stroke="white" stroke-width="1.5" fill="#007267"/>
+<text x="1038" y="387" text-anchor="end" font-size="20" fill="#007267" font-weight="700">+0,675</text>
+<text x="38" y="484" text-anchor="start" font-size="16" fill="#465f74" font-weight="400">Точки показывают вклад в общий выигрыш. Линии — 95% интервалы по 160 траекториям.</text>
+<text x="38" y="513" text-anchor="start" font-size="16" fill="#465f74" font-weight="400">Ещё 38 438 шагов были единогласными. На них прогнозы обеих схем совпали.</text>
+<text x="38" y="545" text-anchor="start" font-size="15" fill="#465f74" font-weight="400">EXP-015U    /    Первые 16 шагов после повторных смен    /    Дополнительный анализ</text>
+</g></svg>
