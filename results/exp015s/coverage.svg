@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="532" viewBox="0 0 960 532" role="img">
+<title>EXP-015S. Охват ускорением при повторных сменах надёжности</title>
+<rect width="960" height="532" rx="14" fill="#ffffff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="36" y="38" text-anchor="start" font-size="26" font-weight="700" fill="#102d44">Сколько улучшившихся каналов получили ускорение</text>
+<text x="36" y="71" text-anchor="start" font-size="17" font-weight="400" fill="#334960">Исходный контраст · адаптивное окно · первые 16 шагов после каждой смены</text>
+<line x1="38" y1="106" x2="65" y2="106" stroke="#00766d" stroke-width="4"/>
+<text x="78" y="112" text-anchor="start" font-size="17" font-weight="700" fill="#00766d">Обе поправки</text>
+<line x1="263" y1="106" x2="290" y2="106" stroke="#ae421e" stroke-width="4"/>
+<text x="301" y="112" text-anchor="start" font-size="17" font-weight="700" fill="#ae421e">Исходная схема</text>
+<rect x="151" y="146" width="46" height="279" fill="#edf3fb"/>
+<line x1="86" y1="420" x2="880" y2="420" stroke="#dae3ea" stroke-width="1"/>
+<line x1="86" y1="352.5" x2="880" y2="352.5" stroke="#dae3ea" stroke-width="1"/>
+<line x1="86" y1="285" x2="880" y2="285" stroke="#dae3ea" stroke-width="1"/>
+<line x1="86" y1="217.5" x2="880" y2="217.5" stroke="#dae3ea" stroke-width="1"/>
+<line x1="86" y1="150" x2="880" y2="150" stroke="#dae3ea" stroke-width="1"/>
+<text x="71" y="425" text-anchor="end" font-size="15" font-weight="400" fill="#46586d">0%</text>
+<text x="71" y="357.5" text-anchor="end" font-size="15" font-weight="400" fill="#46586d">25%</text>
+<text x="71" y="290" text-anchor="end" font-size="15" font-weight="400" fill="#46586d">50%</text>
+<text x="71" y="222.5" text-anchor="end" font-size="15" font-weight="400" fill="#46586d">75%</text>
+<text x="71" y="155" text-anchor="end" font-size="15" font-weight="400" fill="#46586d">100%</text>
+<text x="86" y="449" text-anchor="middle" font-size="16" font-weight="400" fill="#334960">1</text>
+<text x="174" y="449" text-anchor="middle" font-size="16" font-weight="400" fill="#334960">2</text>
+<text x="262" y="449" text-anchor="middle" font-size="16" font-weight="400" fill="#334960">3</text>
+<text x="350" y="449" text-anchor="middle" font-size="16" font-weight="400" fill="#334960">4</text>
+<text x="438" y="449" text-anchor="middle" font-size="16" font-weight="400" fill="#334960">5</text>
+<text x="526" y="449" text-anchor="middle" font-size="16" font-weight="400" fill="#334960">6</text>
+<text x="614" y="449" text-anchor="middle" font-size="16" font-weight="400" fill="#334960">7</text>
+<text x="702" y="449" text-anchor="middle" font-size="16" font-weight="400" fill="#334960">8</text>
+<text x="790" y="449" text-anchor="middle" font-size="16" font-weight="400" fill="#334960">9</text>
+<text x="878" y="449" text-anchor="middle" font-size="16" font-weight="400" fill="#334960">10</text>
+<polyline points="86,169.406 174,420.000 262,319.172 350,403.969 438,389.625 526,394.688 614,384.562 702,393.844 790,389.625 878,387.516" stroke="#ae421e" stroke-width="3.5" stroke-dasharray="8 5" fill="none"/>
+<circle cx="86" cy="169.406" r="5" stroke="white" stroke-width="1.5" fill="#ae421e"/>
+<circle cx="174" cy="420.000" r="5" stroke="white" stroke-width="1.5" fill="#ae421e"/>
+<circle cx="262" cy="319.172" r="5" stroke="white" stroke-width="1.5" fill="#ae421e"/>
+<circle cx="350" cy="403.969" r="5" stroke="white" stroke-width="1.5" fill="#ae421e"/>
+<circle cx="438" cy="389.625" r="5" stroke="white" stroke-width="1.5" fill="#ae421e"/>
+<circle cx="526" cy="394.688" r="5" stroke="white" stroke-width="1.5" fill="#ae421e"/>
+<circle cx="614" cy="384.562" r="5" stroke="white" stroke-width="1.5" fill="#ae421e"/>
+<circle cx="702" cy="393.844" r="5" stroke="white" stroke-width="1.5" fill="#ae421e"/>
+<circle cx="790" cy="389.625" r="5" stroke="white" stroke-width="1.5" fill="#ae421e"/>
+<circle cx="878" cy="387.516" r="5" stroke="white" stroke-width="1.5" fill="#ae421e"/>
+<polyline points="86,169.406 174,176.156 262,169.828 350,178.266 438,181.641 526,178.687 614,170.250 702,174.469 790,175.312 878,187.125" stroke="#00766d" stroke-width="3.5" stroke-dasharray="none" fill="none"/>
+<circle cx="86" cy="169.406" r="5" stroke="white" stroke-width="1.5" fill="#00766d"/>
+<circle cx="174" cy="176.156" r="5" stroke="white" stroke-width="1.5" fill="#00766d"/>
+<circle cx="262" cy="169.828" r="5" stroke="white" stroke-width="1.5" fill="#00766d"/>
+<circle cx="350" cy="178.266" r="5" stroke="white" stroke-width="1.5" fill="#00766d"/>
+<circle cx="438" cy="181.641" r="5" stroke="white" stroke-width="1.5" fill="#00766d"/>
+<circle cx="526" cy="178.687" r="5" stroke="white" stroke-width="1.5" fill="#00766d"/>
+<circle cx="614" cy="170.250" r="5" stroke="white" stroke-width="1.5" fill="#00766d"/>
+<circle cx="702" cy="174.469" r="5" stroke="white" stroke-width="1.5" fill="#00766d"/>
+<circle cx="790" cy="175.312" r="5" stroke="white" stroke-width="1.5" fill="#00766d"/>
+<circle cx="878" cy="187.125" r="5" stroke="white" stroke-width="1.5" fill="#00766d"/>
+<text x="184" y="206.156" text-anchor="start" font-size="17" font-weight="700" fill="#00766d">90,3%</text>
+<text x="186" y="408" text-anchor="start" font-size="17" font-weight="700" fill="#ae421e">0%</text>
+<text x="482" y="478" text-anchor="middle" font-size="16" font-weight="600" fill="#334960">Номер смены надёжности</text>
+<text x="36" y="512" text-anchor="start" font-size="15" font-weight="400" fill="#334960">EXP-015S   /   160 парных траекторий × 4 улучшившихся канала на каждую смену</text>
+</g></svg>
