@@ -1,0 +1,73 @@
+name: EXP-015S independent analysis
+on:
+  push:
+    branches: [research/exp015s-sensitivity-recovery]
+    paths:
+      - .github/workflows/exp015s-analysis.yml
+      - experiments/verify_exp015s.py
+      - experiments/observe_exp015s.R
+      - results/exp015s/README.md
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12.16"
+      - name: Set up Python and base R
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.3.5
+          if ! command -v Rscript >/dev/null
+          then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends r-base-core
+          fi
+          sha256sum -c results/exp015s/FROZEN.sha256
+      - name: Read the original paired replay
+        uses: actions/download-artifact@v6
+        id: download
+        continue-on-error: true
+        with:
+          name: exp015s-replay
+          github-token: ${{ github.token }}
+          run-id: 50830332414
+          path: replay
+      - name: Regenerate locally if the short-lived artifact is unavailable
+        if: steps.download.outcome != 'success'
+        run: |
+          python -B experiments/exp015s.py --out replay/a
+          (cd replay/a && sha256sum events.csv observer.csv seeds.csv) > replay/OUTPUTS.sha256
+      - name: Recompute and verify statistics
+        run: |
+          (cd replay/a && sha256sum -c ../OUTPUTS.sha256)
+          check=()
+          if [ -f results/exp015s/README.md ]
+          then
+            check=(--check)
+          fi
+          python -B experiments/verify_exp015s.py replay/a tables "${check[@]}"
+          cmp replay/OUTPUTS.sha256 tables/OUTPUTS.sha256
+          Rscript --vanilla experiments/observe_exp015s.R replay/a tables
+          if [ -f results/exp015s/README.md ]
+          then
+            cmp tables/interaction.csv results/exp015s/interaction.csv
+            cmp tables/coverage.svg results/exp015s/coverage.svg
+            echo "PASS: exact archived R outputs"
+          else
+            for f in OUTPUTS.sha256 activity.csv switches.csv observer.csv coverage.csv interaction.csv coverage.svg summary.csv
+            do
+              echo "BEGIN-S-$f"
+              cat "tables/$f"
+              echo "END-S-$f"
+            done
+          fi
