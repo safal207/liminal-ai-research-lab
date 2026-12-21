@@ -144,7 +144,7 @@ svg <- c('<svg xmlns="http://www.w3.org/2000/svg" width="960" height="532" viewB
          label(x,449,1:10,16,"#334960","middle"),
          series(old,rust,"8 5"),series(both,teal,"none"),
          label(x[2]+10,y(both[2])+30,chartr(".",",",sprintf("%.1f%%",both[2])),17,teal,"start",700),
-         label(x[2]+12,y(old[2])-12,sprintf("%g%%",old[2]),17,rust,"start",700),
+         label(x[2]+36,y(old[2])-12,sprintf("%g%%",old[2]),17,rust,"start",700),
          label(482,478,"Номер смены надёжности",16,"#334960","middle",600),
          label(36,512,"EXP-015S   /   160 парных траекторий × 4 улучшившихся канала на каждую смену",15),
          '</g></svg>')
