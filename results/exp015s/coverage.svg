@@ -52,7 +52,7 @@
 <circle cx="790" cy="175.312" r="5" stroke="white" stroke-width="1.5" fill="#00766d"/>
 <circle cx="878" cy="187.125" r="5" stroke="white" stroke-width="1.5" fill="#00766d"/>
 <text x="184" y="206.156" text-anchor="start" font-size="17" font-weight="700" fill="#00766d">90,3%</text>
-<text x="186" y="408" text-anchor="start" font-size="17" font-weight="700" fill="#ae421e">0%</text>
+<text x="210" y="408" text-anchor="start" font-size="17" font-weight="700" fill="#ae421e">0%</text>
 <text x="482" y="478" text-anchor="middle" font-size="16" font-weight="600" fill="#334960">Номер смены надёжности</text>
 <text x="36" y="512" text-anchor="start" font-size="15" font-weight="400" fill="#334960">EXP-015S   /   160 парных траекторий × 4 улучшившихся канала на каждую смену</text>
 </g></svg>
