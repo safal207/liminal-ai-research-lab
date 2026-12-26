@@ -1,0 +1,36 @@
+PASS: independently recomputed full/repeat/quiet for all 34 and zero-feedback exact equality.
+raw arrays (21, 3, 64, 34) (21, 3, 64, 30) condition rows 714
+base                       full=+0.000% repeat=+0.000% quiet=+0.000% worst=+0.000% fails=0 pass=0
+fast                       full=-0.753% repeat=-38.653% quiet=+35.686% worst=+43.034% fails=21 pass=0
+council                    full=-15.386% repeat=-36.401% quiet=+5.299% worst=+6.878% fails=21 pass=0
+half                       full=-7.282% repeat=-25.851% quiet=+10.860% worst=+13.367% fails=21 pass=0
+gate_rate1_delay0_flip0    full=-3.313% repeat=-5.278% quiet=+0.061% worst=+0.319% fails=0 pass=1
+gate_rate1_delay0_flip0.1  full=-2.645% repeat=-4.304% quiet=+0.083% worst=+0.224% fails=0 pass=1
+gate_rate1_delay4_flip0    full=-2.406% repeat=-3.782% quiet=+0.070% worst=+0.575% fails=0 pass=1
+gate_rate1_delay4_flip0.1  full=-1.898% repeat=-3.003% quiet=+0.091% worst=+0.426% fails=0 pass=1
+gate_rate1_delay16_flip0   full=-4.139% repeat=-6.776% quiet=+0.150% worst=+1.173% fails=1 pass=0
+gate_rate1_delay16_flip0.1 full=-3.405% repeat=-5.571% quiet=+0.140% worst=+0.982% fails=0 pass=1
+gate_rate0.5_delay0_flip0  full=-3.040% repeat=-4.867% quiet=+0.129% worst=+0.843% fails=0 pass=1
+gate_rate0.5_delay0_flip0.1 full=-2.430% repeat=-3.968% quiet=+0.122% worst=+0.518% fails=0 pass=1
+gate_rate0.5_delay4_flip0  full=-2.679% repeat=-4.236% quiet=+0.118% worst=+1.007% fails=1 pass=0
+gate_rate0.5_delay4_flip0.1 full=-2.147% repeat=-3.457% quiet=+0.134% worst=+0.833% fails=0 pass=1
+gate_rate0.5_delay16_flip0 full=-3.546% repeat=-5.768% quiet=+0.216% worst=+1.660% fails=1 pass=0
+gate_rate0.5_delay16_flip0.1 full=-2.876% repeat=-4.695% quiet=+0.194% worst=+1.349% fails=1 pass=0
+gate_rate0.25_delay0_flip0 full=-2.655% repeat=-4.299% quiet=+0.222% worst=+1.852% fails=1 pass=0
+gate_rate0.25_delay0_flip0.1 full=-2.205% repeat=-3.672% quiet=+0.180% worst=+1.317% fails=1 pass=0
+gate_rate0.25_delay4_flip0 full=-2.528% repeat=-4.072% quiet=+0.232% worst=+2.023% fails=2 pass=0
+gate_rate0.25_delay4_flip0.1 full=-2.032% repeat=-3.388% quiet=+0.183% worst=+1.555% fails=1 pass=0
+gate_rate0.25_delay16_flip0 full=-2.838% repeat=-4.625% quiet=+0.332% worst=+2.851% fails=2 pass=0
+gate_rate0.25_delay16_flip0.1 full=-2.366% repeat=-3.960% quiet=+0.251% worst=+1.874% fails=1 pass=0
+gate_rate0.1_delay0_flip0  full=-1.714% repeat=-2.916% quiet=+0.505% worst=+4.575% fails=2 pass=0
+gate_rate0.1_delay0_flip0.1 full=-1.368% repeat=-2.447% quiet=+0.438% worst=+3.885% fails=2 pass=0
+gate_rate0.1_delay4_flip0  full=-1.609% repeat=-2.751% quiet=+0.531% worst=+4.815% fails=2 pass=0
+gate_rate0.1_delay4_flip0.1 full=-1.283% repeat=-2.300% quiet=+0.444% worst=+3.975% fails=2 pass=0
+gate_rate0.1_delay16_flip0 full=-1.625% repeat=-2.797% quiet=+0.579% worst=+5.227% fails=2 pass=0
+gate_rate0.1_delay16_flip0.1 full=-1.315% repeat=-2.335% quiet=+0.462% worst=+4.417% fails=2 pass=0
+gate_rate0_delay0_flip0    full=+0.000% repeat=+0.000% quiet=+0.000% worst=+0.000% fails=0 pass=0
+gate_rate0_delay0_flip0.1  full=+0.000% repeat=+0.000% quiet=+0.000% worst=+0.000% fails=0 pass=0
+gate_rate0_delay4_flip0    full=+0.000% repeat=+0.000% quiet=+0.000% worst=+0.000% fails=0 pass=0
+gate_rate0_delay4_flip0.1  full=+0.000% repeat=+0.000% quiet=+0.000% worst=+0.000% fails=0 pass=0
+gate_rate0_delay16_flip0   full=+0.000% repeat=+0.000% quiet=+0.000% worst=+0.000% fails=0 pass=0
+gate_rate0_delay16_flip0.1 full=+0.000% repeat=+0.000% quiet=+0.000% worst=+0.000% fails=0 pass=0

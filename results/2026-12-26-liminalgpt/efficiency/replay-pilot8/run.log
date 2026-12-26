@@ -1,0 +1,39 @@
+700 A1 alert False 0.805 0.805
+700 B alert True 0.805 0.491
+700 A2 alert True 0.805 0.494
+701 A1 alert False 0.805 0.805
+701 B alert True 0.805 0.513
+701 A2 alert True 0.805 0.503
+702 A1 alert False 0.803 0.809
+702 B alert True 0.803 0.498
+702 A2 alert True 0.803 0.501
+703 A1 alert False 0.806 0.804
+703 B alert True 0.806 0.503
+703 A2 alert True 0.806 0.504
+704 A1 alert False 0.799 0.803
+704 B alert True 0.799 0.504
+704 A2 alert True 0.799 0.493
+A1 frozen stable dense 0.3 recall 0.295 saving 68.95 mse 0.0761 time_ms 29.22 22.19 fit 0.0 monitor 0.0 index 9.0
+A1 frozen drift dense 0.235 recall 0.225 saving 68.95 mse 0.05913 time_ms 29.22 22.19 fit 0.0 monitor 0.0 index 9.0
+A1 frozen mixed dense 1.0 recall 1.0 saving 45.09 mse 0.00413 time_ms 29.22 22.19 fit 0.0 monitor 0.0 index 9.0
+A1 frozen all dense 0.5117 recall 0.5067 saving 61.0 mse 0.04645 time_ms 29.22 22.19 fit 0.0 monitor 0.0 index 9.0
+A1 adaptive stable dense 0.3 recall 0.295 saving 68.95 mse 0.0761 time_ms 29.22 21.64 fit 0.0 monitor 0.1 index 10.09
+A1 adaptive drift dense 0.235 recall 0.225 saving 68.95 mse 0.05913 time_ms 29.22 21.64 fit 0.0 monitor 0.1 index 10.09
+A1 adaptive mixed dense 1.0 recall 1.0 saving 45.09 mse 0.00413 time_ms 29.22 21.64 fit 0.0 monitor 0.1 index 10.09
+A1 adaptive all dense 0.5117 recall 0.5067 saving 61.0 mse 0.04645 time_ms 29.22 21.64 fit 0.0 monitor 0.1 index 10.09
+B frozen stable dense 0.29 recall 0.215 saving 45.46 mse 0.0745 time_ms 29.08 25.16 fit 0.0 monitor 0.0 index 5.66
+B frozen drift dense 0.25 recall 0.19 saving 46.21 mse 0.06967 time_ms 29.08 25.16 fit 0.0 monitor 0.0 index 5.66
+B frozen mixed dense 1.0 recall 1.0 saving 47.21 mse 0.00384 time_ms 29.08 25.16 fit 0.0 monitor 0.0 index 5.66
+B frozen all dense 0.5133 recall 0.4683 saving 46.29 mse 0.04933 time_ms 29.08 25.16 fit 0.0 monitor 0.0 index 5.66
+B adaptive stable dense 0.29 recall 0.3 saving 68.83 mse 0.06077 time_ms 29.08 21.88 fit 23.26 monitor 0.16 index 7.42
+B adaptive drift dense 0.25 recall 0.245 saving 69.08 mse 0.05868 time_ms 29.08 21.88 fit 23.26 monitor 0.16 index 7.42
+B adaptive mixed dense 1.0 recall 1.0 saving 46.46 mse 0.00336 time_ms 29.08 21.88 fit 23.26 monitor 0.16 index 7.42
+B adaptive all dense 0.5133 recall 0.515 saving 61.45 mse 0.04094 time_ms 29.08 21.88 fit 23.26 monitor 0.16 index 7.42
+A2 frozen stable dense 0.23 recall 0.23 saving 66.95 mse 0.05746 time_ms 24.97 21.94 fit 0.0 monitor 0.0 index 5.54
+A2 frozen drift dense 0.255 recall 0.26 saving 68.08 mse 0.06678 time_ms 24.97 21.94 fit 0.0 monitor 0.0 index 5.54
+A2 frozen mixed dense 1.0 recall 1.0 saving 47.21 mse 0.00316 time_ms 24.97 21.94 fit 0.0 monitor 0.0 index 5.54
+A2 frozen all dense 0.495 recall 0.4967 saving 60.74 mse 0.04247 time_ms 24.97 21.94 fit 0.0 monitor 0.0 index 5.54
+A2 adaptive stable dense 0.23 recall 0.23 saving 74.7 mse 0.04496 time_ms 24.97 18.96 fit 18.91 monitor 0.11 index 6.02
+A2 adaptive drift dense 0.255 recall 0.255 saving 74.7 mse 0.05258 time_ms 24.97 18.96 fit 18.91 monitor 0.11 index 6.02
+A2 adaptive mixed dense 1.0 recall 1.0 saving 45.46 mse 0.00365 time_ms 24.97 18.96 fit 18.91 monitor 0.11 index 6.02
+A2 adaptive all dense 0.495 recall 0.495 saving 64.95 mse 0.03373 time_ms 24.97 18.96 fit 18.91 monitor 0.11 index 6.02
