@@ -9,6 +9,7 @@ on:
       - experiments/observe_exp015v.R
       - experiments/explain_exp015v.py
       - experiments/plot_exp015v.py
+      - experiments/compare_exp015v.py
       - results/exp015v/raw.zip
       - results/exp015v/flow.svg
       - results/exp015v/*.sha256
@@ -24,6 +25,7 @@ jobs:
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
       PYTHONUNBUFFERED: "1"
+      NPY_DISABLE_CPU_FEATURES: "AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR"
     steps:
       - uses: actions/checkout@v6
         with:
@@ -46,22 +48,21 @@ jobs:
             sudo apt-get install -y --no-install-recommends r-base-core
           fi
           Rscript --vanilla experiments/observe_exp015v.R raw tables
-      - name: Compare with the local replays
+      - name: Require exact output hashes with NumPy AVX-512 kernels disabled
         run: |
-          for f in OUTPUTS.sha256 models.json scores.csv observer.csv
-          do
-            cmp "tables/$f" "results/exp015v/$f"
-          done
-          echo "PASS exact match to the archive"
+          sha256sum -c results/exp015v/NO_AVX512.sha256
+          echo "PASS exact match to the no-AVX512 replay"
       - name: Verify the archived trajectory data and exploratory breakdown
         run: |
           unzip -q results/exp015v/raw.zip -d archived
           (cd archived && sha256sum -c ../results/exp015v/OUTPUTS.sha256)
-          python -B experiments/explain_exp015v.py archived tables
-          python -B experiments/plot_exp015v.py tables/flow.svg --folder tables
+          python -B experiments/analyze_exp015v.py archived reference --check
+          python -B experiments/compare_exp015v.py archived raw tables
+          python -B experiments/explain_exp015v.py archived reference
+          python -B experiments/plot_exp015v.py reference/flow.svg --folder reference
           for f in bands.csv contrasts.csv flow.svg
           do
-            cmp "tables/$f" "results/exp015v/$f"
+            cmp "reference/$f" "results/exp015v/$f"
           done
           echo "PASS trajectory archive, decomposition and figure"
       - uses: actions/upload-artifact@v6
