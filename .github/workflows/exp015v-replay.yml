@@ -7,6 +7,10 @@ on:
       - experiments/exp015v.py
       - experiments/analyze_exp015v.py
       - experiments/observe_exp015v.R
+      - experiments/explain_exp015v.py
+      - experiments/plot_exp015v.py
+      - results/exp015v/raw.zip
+      - results/exp015v/flow.svg
       - results/exp015v/*.sha256
       - results/exp015v/models.json
       - results/exp015v/*.csv
@@ -49,6 +53,17 @@ jobs:
             cmp "tables/$f" "results/exp015v/$f"
           done
           echo "PASS exact match to the archive"
+      - name: Verify the archived trajectory data and exploratory breakdown
+        run: |
+          unzip -q results/exp015v/raw.zip -d archived
+          (cd archived && sha256sum -c ../results/exp015v/OUTPUTS.sha256)
+          python -B experiments/explain_exp015v.py archived tables
+          python -B experiments/plot_exp015v.py tables/flow.svg --folder tables
+          for f in bands.csv contrasts.csv flow.svg
+          do
+            cmp "tables/$f" "results/exp015v/$f"
+          done
+          echo "PASS trajectory archive, decomposition and figure"
       - uses: actions/upload-artifact@v6
         if: always()
         with:
