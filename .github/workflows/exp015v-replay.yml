@@ -1,0 +1,76 @@
+name: EXP-015V observer flow
+on:
+  push:
+    branches: [research/exp015v-observer-flow]
+    paths:
+      - .github/workflows/exp015v-replay.yml
+      - experiments/exp015v.py
+      - experiments/analyze_exp015v.py
+      - experiments/observe_exp015v.R
+      - experiments/explain_exp015v.py
+      - experiments/plot_exp015v.py
+      - experiments/compare_exp015v.py
+      - results/exp015v/raw.zip
+      - results/exp015v/flow.svg
+      - results/exp015v/*.sha256
+      - results/exp015v/models.json
+      - results/exp015v/*.csv
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONUNBUFFERED: "1"
+      NPY_DISABLE_CPU_FEATURES: "AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12.16"
+      - name: Refit the five trees and replay held-out seeds
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.3.5
+          sha256sum -c results/exp015v/FROZEN.sha256
+          python -B experiments/exp015v.py --out raw
+          python -B experiments/analyze_exp015v.py raw tables
+          cat tables/OUTPUTS.sha256
+      - name: Recompute paired intervals and decision rules with base R
+        run: |
+          if ! command -v Rscript >/dev/null
+          then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends r-base-core
+          fi
+          Rscript --vanilla experiments/observe_exp015v.R raw tables
+      - name: Require exact output hashes with NumPy AVX-512 kernels disabled
+        run: |
+          sha256sum -c results/exp015v/NO_AVX512.sha256
+          echo "PASS exact match to the no-AVX512 replay"
+      - name: Verify the archived trajectory data and exploratory breakdown
+        run: |
+          unzip -q results/exp015v/raw.zip -d archived
+          (cd archived && sha256sum -c ../results/exp015v/OUTPUTS.sha256)
+          python -B experiments/analyze_exp015v.py archived reference --check
+          python -B experiments/compare_exp015v.py archived raw tables
+          python -B experiments/explain_exp015v.py archived reference
+          python -B experiments/plot_exp015v.py reference/flow.svg --folder reference
+          for f in bands.csv contrasts.csv flow.svg
+          do
+            cmp "reference/$f" "results/exp015v/$f"
+          done
+          echo "PASS trajectory archive, decomposition and figure"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: exp015v-paired
+          path: |
+            raw/*
+            tables/*
+          retention-days: 7
+          if-no-files-found: warn

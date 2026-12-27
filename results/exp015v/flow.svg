@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="704" viewBox="0 0 1040 704" role="img">
+<title>Порядок голосов и вклад быстрой памяти в ошибку LIMINAL</title>
+<desc>Все три интервала пересекают ноль. Высокий вес быстрой памяти связан с большей частью потерь в покое и выигрыша после смен.</desc>
+<rect width="1040" height="704" fill="#ffffff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="36" y="36" text-anchor="start" font-size="15" font-weight="700" fill="#235899">LIMINAL    /    EXP-015V</text>
+<text x="1003" y="36" text-anchor="end" font-size="15" font-weight="400" fill="#465F72">160 парных траекторий   ·   исходный контраст</text>
+<text x="36" y="82" text-anchor="start" font-size="30" font-weight="700" fill="#102E43">Помог ли порядок голосований?</text>
+<text x="36" y="115" text-anchor="start" font-size="18" font-weight="400" fill="#465F72">Выигрыш в точности прогноза после повторных смен каждые 20 шагов, % снижения MSE</text>
+<text x="36" y="164" text-anchor="start" font-size="16" font-weight="700" fill="#465F72">С чем сравниваем</text>
+<text x="1000" y="164" text-anchor="end" font-size="16" font-weight="700" fill="#465F72">Выигрыш</text>
+<line x1="430.60" x2="430.60" y1="177" y2="317" stroke="#D5E0E7" stroke-width="1" stroke-dasharray="none"/>
+<text x="430.6" y="164" text-anchor="middle" font-size="15" font-weight="400" fill="#465F72">−0,05</text>
+<line x1="556.60" x2="556.60" y1="177" y2="317" stroke="#465F72" stroke-width="2" stroke-dasharray="none"/>
+<text x="556.6" y="164" text-anchor="middle" font-size="15" font-weight="700" fill="#465F72">0</text>
+<line x1="682.60" x2="682.60" y1="177" y2="317" stroke="#D5E0E7" stroke-width="1" stroke-dasharray="none"/>
+<text x="682.6" y="164" text-anchor="middle" font-size="15" font-weight="400" fill="#465F72">0,05</text>
+<line x1="808.60" x2="808.60" y1="177" y2="317" stroke="#067665" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="808.5999999999999" y="164" text-anchor="middle" font-size="15" font-weight="700" fill="#067665">порог +0,10</text>
+<text x="36" y="207" text-anchor="start" font-size="18" font-weight="400" fill="#102E43">Частоты за 32 шага</text>
+<line x1="416.22" x2="592.69" y1="201" y2="201" stroke="#235899" stroke-width="4" stroke-dasharray="none"/>
+<line x1="416.22" x2="416.22" y1="195" y2="207" stroke="#235899" stroke-width="2" stroke-dasharray="none"/>
+<line x1="592.69" x2="592.69" y1="195" y2="207" stroke="#235899" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="511.26" cy="201" r="7" stroke="white" stroke-width="2" fill="#235899"/>
+<text x="1000" y="207" text-anchor="end" font-size="18" font-weight="700" fill="#235899">−0,018%</text>
+<text x="36" y="254" text-anchor="start" font-size="18" font-weight="400" fill="#102E43">Частоты за 32 и 6 шагов</text>
+<line x1="536.84" x2="601.63" y1="248" y2="248" stroke="#235899" stroke-width="4" stroke-dasharray="none"/>
+<line x1="536.84" x2="536.84" y1="242" y2="254" stroke="#235899" stroke-width="2" stroke-dasharray="none"/>
+<line x1="601.63" x2="601.63" y1="242" y2="254" stroke="#235899" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="567.40" cy="248" r="7" stroke="white" stroke-width="2" fill="#235899"/>
+<text x="1000" y="254" text-anchor="end" font-size="18" font-weight="700" fill="#235899">+0,004%</text>
+<text x="36" y="301" text-anchor="start" font-size="18" font-weight="400" fill="#102E43">Перемешанная история</text>
+<line x1="479.36" x2="568.09" y1="295" y2="295" stroke="#235899" stroke-width="4" stroke-dasharray="none"/>
+<line x1="479.36" x2="479.36" y1="289" y2="301" stroke="#235899" stroke-width="2" stroke-dasharray="none"/>
+<line x1="568.09" x2="568.09" y1="289" y2="301" stroke="#235899" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="526.22" cy="295" r="7" stroke="white" stroke-width="2" fill="#235899"/>
+<text x="1000" y="301" text-anchor="end" font-size="18" font-weight="700" fill="#235899">−0,012%</text>
+<text x="36" y="350" text-anchor="start" font-size="17" font-weight="400" fill="#465F72">Точки показывают оценку эффекта. Все три 95%-х интервала включают ноль.</text>
+<line x1="36.00" x2="1003.00" y1="377" y2="377" stroke="#D5E0E7" stroke-width="1" stroke-dasharray="none"/>
+<text x="36" y="422" text-anchor="start" font-size="25" font-weight="700" fill="#102E43">Когда вес быстрой памяти превышал 75%</text>
+<text x="36" y="468" text-anchor="start" font-size="20" font-weight="700" fill="#B44222">Стабильная среда</text>
+<text x="36" y="508" text-anchor="start" font-size="17" font-weight="400" fill="#102E43">Доля шагов</text>
+<text x="486" y="508" text-anchor="end" font-size="18" font-weight="700" fill="#465F72">1,38%</text>
+<line x1="36.00" x2="486.00" y1="529" y2="529" stroke="#E7EFF3" stroke-width="12" stroke-dasharray="none"/>
+<line x1="36.00" x2="42.22" y1="529" y2="529" stroke="#465F72" stroke-width="12" stroke-dasharray="none"/>
+<text x="36" y="577" text-anchor="start" font-size="17" font-weight="400" fill="#102E43">Доля лишней ошибки</text>
+<text x="486" y="577" text-anchor="end" font-size="18" font-weight="700" fill="#B44222">74,93%</text>
+<line x1="36.00" x2="486.00" y1="598" y2="598" stroke="#E7EFF3" stroke-width="12" stroke-dasharray="none"/>
+<line x1="36.00" x2="373.19" y1="598" y2="598" stroke="#B44222" stroke-width="12" stroke-dasharray="none"/>
+<text x="552" y="468" text-anchor="start" font-size="20" font-weight="700" fill="#067665">После смены условий</text>
+<text x="552" y="508" text-anchor="start" font-size="17" font-weight="400" fill="#102E43">Доля шагов</text>
+<text x="1002" y="508" text-anchor="end" font-size="18" font-weight="700" fill="#465F72">88,69%</text>
+<line x1="552.00" x2="1002.00" y1="529" y2="529" stroke="#E7EFF3" stroke-width="12" stroke-dasharray="none"/>
+<line x1="552.00" x2="951.09" y1="529" y2="529" stroke="#465F72" stroke-width="12" stroke-dasharray="none"/>
+<text x="552" y="577" text-anchor="start" font-size="17" font-weight="400" fill="#102E43">Доля выигрыша</text>
+<text x="1002" y="577" text-anchor="end" font-size="18" font-weight="700" fill="#067665">98,57%</text>
+<line x1="552.00" x2="1002.00" y1="598" y2="598" stroke="#E7EFF3" stroke-width="12" stroke-dasharray="none"/>
+<line x1="552.00" x2="995.57" y1="598" y2="598" stroke="#067665" stroke-width="12" stroke-dasharray="none"/>
+<line x1="520.00" x2="520.00" y1="449" y2="617" stroke="#D5E0E7" stroke-width="1" stroke-dasharray="none"/>
+<text x="36" y="652" text-anchor="start" font-size="16" font-weight="400" fill="#465F72">Вклад рассчитан в общей разнице сумм квадратов ошибок между flow и базой global_both.</text>
+<text x="36" y="678" text-anchor="start" font-size="16" font-weight="400" fill="#465F72">Разбиение по весу выполнено после оценки. Оно не проверяет эффект ограничения веса.</text>
+</g>
+</svg>
