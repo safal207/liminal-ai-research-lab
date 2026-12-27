@@ -76,9 +76,13 @@
 
 ## Воспроизведение
 
-Два локальных запуска совпали побайтно. [GitHub Actions](https://github.com/safal207/liminal-ai-research-lab/actions/runs/52074103373) заново обучил деревья, воспроизвёл проверку и совпал с локальными контрольными суммами. [Скрипт на R](../../experiments/observe_exp015v.R) независимо пересчитал по записанным суммам 900 сравнений, 60 разбиений, веса и итоговое решение с теми же индексами бутстрэпа. [Расширенная проверка](https://github.com/safal207/liminal-ai-research-lab/actions/runs/52074424138) также сверяет архив, дополнительный разбор и рисунок.
+Два исходных локальных запуска совпали побайтно. [Первый прогон в GitHub Actions](https://github.com/safal207/liminal-ai-research-lab/actions/runs/52074103373) заново обучил деревья, воспроизвёл проверку и совпал с локальными контрольными суммами. [Скрипт на R](../../experiments/observe_exp015v.R) независимо пересчитал по записанным суммам 900 сравнений, 60 разбиений, веса и итоговое решение с теми же индексами бутстрэпа.
 
-[Исходные файлы по траекториям](raw.zip) содержат seeds.csv (53 760 строк сумм для каждого метода), trace.csv (9600 строк диагностики) и [пять деревьев](models.json). Это суммы на уровне траектории и окна. Пошаговые входы и прогнозы восстанавливаются детерминированным симулятором. Для проверки служат [хеши входов](FROZEN.sha256) и [хеши результатов](OUTPUTS.sha256).
+При [следующем запуске](https://github.com/safal207/liminal-ai-research-lab/actions/runs/52074424138) Python и R подтвердили выводы, но побайтовое сравнение остановилось. Сохранилась точная копия деревьев и сводки наблюдателя. Последние цифры процентов изменились в 24 из 900 строк scores.csv. Наибольшее отличие в границе интервала составило около 10⁻¹¹ процентного пункта. В первичной оценке выигрыша относительно counts разница составила около 10⁻¹³ процентного пункта. Категории, числа побед, равенств и поражений и решения по порогам не изменились.
+
+При отключении в NumPy векторных инструкций AVX-512 полный локальный прогон во всех 21 условиях побайтно воспроизвёл файлы второго сервера. Для такого запуска фиксируем [отдельные контрольные суммы](NO_AVX512.sha256). [Обновлённая проверка](https://github.com/safal207/liminal-ai-research-lab/actions/runs/52074931283) сверяет каждый профиль побайтно со своим эталоном. Она заново анализирует исходный архив, [сопоставляет оба профиля](../../experiments/compare_exp015v.py) и проверяет дополнительный разбор и рисунок. Исходный протокол, код модели, таблицы и пороги сохранены.
+
+[Исходные файлы по траекториям](raw.zip) содержат seeds.csv (53 760 строк суммарных показателей по всем методам), trace.csv (9600 строк диагностики) и [пять деревьев](models.json). Это суммы на уровне траектории и окна. Пошаговые входы и прогнозы восстанавливаются детерминированным симулятором. Для проверки служат [хеши входов](FROZEN.sha256) и [хеши результатов](OUTPUTS.sha256).
 
 Команды для новых каталогов из корня проекта под Linux. Использованы Python 3.12.16, NumPy 2.3.5 и R 4.5.2 без дополнительных пакетов. Точное сравнение файлов может зависеть от платформы.
 
@@ -89,20 +93,25 @@ python -m pip install --only-binary=:all: numpy==2.3.5
 sha256sum -c results/exp015v/FROZEN.sha256
 unzip -q results/exp015v/raw.zip -d archived
 (cd archived && sha256sum -c ../results/exp015v/OUTPUTS.sha256)
-python -B experiments/analyze_exp015v.py archived tables --check
-Rscript --vanilla experiments/observe_exp015v.R archived tables
-python -B experiments/explain_exp015v.py archived tables
-python -B experiments/plot_exp015v.py tables/flow.svg --folder tables
+python -B experiments/analyze_exp015v.py archived reference --check
+Rscript --vanilla experiments/observe_exp015v.R archived reference
+python -B experiments/explain_exp015v.py archived reference
+python -B experiments/plot_exp015v.py reference/flow.svg --folder reference
 for f in bands.csv contrasts.csv flow.svg
 do
-  cmp "tables/$f" "results/exp015v/$f"
+  cmp "reference/$f" "results/exp015v/$f"
 done
 ```
 
-Для полной повторной калибровки и оценки на всех 21 условиях выполните также следующие команды.
+Для полной повторной калибровки и оценки в 21 условии с настройкой CI выполните следующие команды после проверки исходного архива. Каталоги raw и tables должны быть новыми.
 
 ```bash
-python -B experiments/exp015v.py --out replay
-(cd replay && sha256sum -c ../results/exp015v/OUTPUTS.sha256)
-python -B experiments/analyze_exp015v.py replay replay-tables --check
+export NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR
+python -B experiments/exp015v.py --out raw
+python -B experiments/analyze_exp015v.py raw tables
+Rscript --vanilla experiments/observe_exp015v.R raw tables
+sha256sum -c results/exp015v/NO_AVX512.sha256
+python -B experiments/compare_exp015v.py archived raw tables
 ```
+
+На исходной машине без отключения AVX-512 запуск проверяется по первому набору хешей командой `(cd raw && sha256sum -c ../results/exp015v/OUTPUTS.sha256)`. Точное совпадение за пределами проверенных конфигураций не гарантируется.
