@@ -1,0 +1,82 @@
+name: EXP-015W.1 memory and replay
+on:
+  push:
+    branches: [research/exp015w1-memory-replay]
+    paths:
+      - .github/workflows/exp015w1-replay.yml
+      - experiments/*exp015w1.*
+      - results/exp015w1/*.sha256
+      - results/exp015w1/PROTOCOL.md
+      - results/exp015w1/*.csv
+      - results/exp015w1/**/*.gz
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONUNBUFFERED: "1"
+      NPY_DISABLE_CPU_FEATURES: "AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12.16"
+      - name: Check frozen inputs, original JSONL and W archive
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.3.5
+          sha256sum -c results/exp015w/FROZEN.sha256
+          sha256sum -c results/exp015w1/FROZEN.sha256
+          unzip -q results/exp015w/raw.zip -d archived
+          (cd archived && sha256sum -c ../results/exp015w/OUTPUTS.sha256)
+          python -B experiments/exp015w1.py check results/exp015w1/original.jsonl.gz
+          python -B experiments/exp015w1.py check results/exp015w1/detail/compact.jsonl.gz
+      - name: Verify the archived experiment tables independently in base R
+        run: |
+          if ! command -v Rscript >/dev/null
+          then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends r-base-core
+          fi
+          Rscript --vanilla experiments/observe_exp015w1.R archived results/exp015w1
+      - name: Rebuild the five streams, replay the visible inputs and inject faults
+        run: |
+          python -B experiments/detail_exp015w1.py verification/detail
+          cp results/exp015w1/manifest.csv.gz verification/
+          python -B experiments/test_exp015w1.py verification/detail verification/faults.csv
+          cmp verification/faults.csv results/exp015w1/faults.csv
+          for f in environment connections observers decisions consequences compact prefixes
+          do
+            cmp <(gzip -dc "verification/detail/$f.jsonl.gz") <(gzip -dc "results/exp015w1/detail/$f.jsonl.gz")
+          done
+          echo "PASS: exact detail, prefix index and fault localizations"
+      - name: Generate and replay 3360 trajectories with the frozen W calculation
+        run: |
+          python -B experiments/audit_exp015w1.py replay --workers 3
+          for f in episodes manifest
+          do
+            cmp <(gzip -dc "replay/$f.csv.gz") <(gzip -dc "results/exp015w1/$f.csv.gz")
+          done
+          cmp replay/summary.csv results/exp015w1/summary.csv
+          cmp replay/observer.csv results/exp015w1/observer.csv
+          cat replay/summary.csv
+          Rscript --vanilla experiments/observe_exp015w1.R archived replay
+          echo "PASS: all regenerated journal digests, per-seed totals and observer groups"
+      - name: Reconcile the exploratory partition against the registered journals
+        run: |
+          python -B experiments/partition_exp015w1.py replay/partition.csv
+          cmp replay/partition.csv results/exp015w1/partition.csv
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: exp015w1-replay
+          path: |
+            verification/
+            replay/
+          retention-days: 7
+          if-no-files-found: warn
