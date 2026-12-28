@@ -67,6 +67,10 @@ jobs:
           cat replay/summary.csv
           Rscript --vanilla experiments/observe_exp015w1.R archived replay
           echo "PASS: all regenerated journal digests, per-seed totals and observer groups"
+      - name: Reconcile the exploratory partition against the registered journals
+        run: |
+          python -B experiments/partition_exp015w1.py replay/partition.csv
+          cmp replay/partition.csv results/exp015w1/partition.csv
       - uses: actions/upload-artifact@v6
         if: always()
         with:
