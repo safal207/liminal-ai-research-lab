@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="660" viewBox="0 0 1040 660" role="img">
+<title>Медленная первая реакция и цена редких смен среды</title>
+<desc>Ошибка W в начале первого перехода выше V. При частых повторных сменах разрыв меньше.</desc>
+<rect width="1040" height="660" fill="white"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="35" y="34" text-anchor="start" font-size="15" font-weight="700" fill="#2557AC">LIMINAL    /    EXP-015W</text>
+<text x="1005" y="34" text-anchor="end" font-size="15" font-weight="400" fill="#486073">160 парных траекторий   ·   исходный контраст</text>
+<text x="35" y="81" text-anchor="start" font-size="30" font-weight="700" fill="#102D43">Что происходит после смены среды</text>
+<text x="35" y="119" text-anchor="start" font-size="20" font-weight="700" fill="#102D43">Первая смена</text>
+<text x="35" y="147" text-anchor="start" font-size="16" font-weight="400" fill="#486073">Средняя квадратичная ошибка по шагам</text>
+<text x="565" y="119" text-anchor="start" font-size="20" font-weight="700" fill="#102D43">Повторные смены</text>
+<text x="565" y="147" text-anchor="start" font-size="16" font-weight="400" fill="#486073">Рост ошибки W относительно V за 16 шагов</text>
+<line x1="535.00" x2="535.00" y1="106.00" y2="528.00" stroke="#D7E2EA" stroke-width="1" stroke-dasharray="none"/>
+<line x1="82.00" x2="487.00" y1="448.00" y2="448.00" stroke="#D7E2EA" stroke-width="1" stroke-dasharray="none"/>
+<text x="68" y="453.0" text-anchor="end" font-size="14" font-weight="400" fill="#486073">0,00</text>
+<line x1="82.00" x2="487.00" y1="386.50" y2="386.50" stroke="#D7E2EA" stroke-width="1" stroke-dasharray="none"/>
+<text x="68" y="391.5" text-anchor="end" font-size="14" font-weight="400" fill="#486073">0,25</text>
+<line x1="82.00" x2="487.00" y1="325.00" y2="325.00" stroke="#D7E2EA" stroke-width="1" stroke-dasharray="none"/>
+<text x="68" y="330.0" text-anchor="end" font-size="14" font-weight="400" fill="#486073">0,50</text>
+<line x1="82.00" x2="487.00" y1="263.50" y2="263.50" stroke="#D7E2EA" stroke-width="1" stroke-dasharray="none"/>
+<text x="68" y="268.5" text-anchor="end" font-size="14" font-weight="400" fill="#486073">0,75</text>
+<line x1="82.00" x2="487.00" y1="202.00" y2="202.00" stroke="#D7E2EA" stroke-width="1" stroke-dasharray="none"/>
+<text x="68" y="207.0" text-anchor="end" font-size="14" font-weight="400" fill="#486073">1,00</text>
+<text x="111" y="183" text-anchor="start" font-size="16" font-weight="700" fill="#2557AC">V · поток</text>
+<line x1="75.00" x2="101.00" y1="178.00" y2="178.00" stroke="#2557AC" stroke-width="4" stroke-dasharray="none"/>
+<line x1="82.00" x2="109.00" y1="285.97" y2="255.71" stroke="#2557AC" stroke-width="3" stroke-dasharray="none"/>
+<line x1="109.00" x2="136.00" y1="255.71" y2="327.84" stroke="#2557AC" stroke-width="3" stroke-dasharray="none"/>
+<line x1="136.00" x2="163.00" y1="327.84" y2="379.19" stroke="#2557AC" stroke-width="3" stroke-dasharray="none"/>
+<line x1="163.00" x2="190.00" y1="379.19" y2="408.92" stroke="#2557AC" stroke-width="3" stroke-dasharray="none"/>
+<line x1="190.00" x2="217.00" y1="408.92" y2="421.63" stroke="#2557AC" stroke-width="3" stroke-dasharray="none"/>
+<line x1="217.00" x2="244.00" y1="421.63" y2="424.30" stroke="#2557AC" stroke-width="3" stroke-dasharray="none"/>
+<line x1="244.00" x2="271.00" y1="424.30" y2="426.36" stroke="#2557AC" stroke-width="3" stroke-dasharray="none"/>
+<line x1="271.00" x2="298.00" y1="426.36" y2="430.26" stroke="#2557AC" stroke-width="3" stroke-dasharray="none"/>
+<line x1="298.00" x2="325.00" y1="430.26" y2="430.29" stroke="#2557AC" stroke-width="3" stroke-dasharray="none"/>
+<line x1="325.00" x2="352.00" y1="430.29" y2="430.07" stroke="#2557AC" stroke-width="3" stroke-dasharray="none"/>
+<line x1="352.00" x2="379.00" y1="430.07" y2="432.44" stroke="#2557AC" stroke-width="3" stroke-dasharray="none"/>
+<line x1="379.00" x2="406.00" y1="432.44" y2="428.47" stroke="#2557AC" stroke-width="3" stroke-dasharray="none"/>
+<line x1="406.00" x2="433.00" y1="428.47" y2="431.36" stroke="#2557AC" stroke-width="3" stroke-dasharray="none"/>
+<line x1="433.00" x2="460.00" y1="431.36" y2="432.98" stroke="#2557AC" stroke-width="3" stroke-dasharray="none"/>
+<line x1="460.00" x2="487.00" y1="432.98" y2="433.72" stroke="#2557AC" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="82" cy="285.97" r="3.6" fill="#2557AC"/>
+<circle cx="109" cy="255.71" r="3.6" fill="#2557AC"/>
+<circle cx="136" cy="327.84" r="3.6" fill="#2557AC"/>
+<circle cx="163" cy="379.19" r="3.6" fill="#2557AC"/>
+<circle cx="190" cy="408.92" r="3.6" fill="#2557AC"/>
+<circle cx="217" cy="421.63" r="3.6" fill="#2557AC"/>
+<circle cx="244" cy="424.30" r="3.6" fill="#2557AC"/>
+<circle cx="271" cy="426.36" r="3.6" fill="#2557AC"/>
+<circle cx="298" cy="430.26" r="3.6" fill="#2557AC"/>
+<circle cx="325" cy="430.29" r="3.6" fill="#2557AC"/>
+<circle cx="352" cy="430.07" r="3.6" fill="#2557AC"/>
+<circle cx="379" cy="432.44" r="3.6" fill="#2557AC"/>
+<circle cx="406" cy="428.47" r="3.6" fill="#2557AC"/>
+<circle cx="433" cy="431.36" r="3.6" fill="#2557AC"/>
+<circle cx="460" cy="432.98" r="3.6" fill="#2557AC"/>
+<circle cx="487" cy="433.72" r="3.6" fill="#2557AC"/>
+<text x="284" y="183" text-anchor="start" font-size="16" font-weight="700" fill="#BB491B">W · последствия</text>
+<line x1="248.00" x2="274.00" y1="178.00" y2="178.00" stroke="#BB491B" stroke-width="4" stroke-dasharray="none"/>
+<line x1="82.00" x2="109.00" y1="285.21" y2="228.13" stroke="#BB491B" stroke-width="3" stroke-dasharray="none"/>
+<line x1="109.00" x2="136.00" y1="228.13" y2="281.64" stroke="#BB491B" stroke-width="3" stroke-dasharray="none"/>
+<line x1="136.00" x2="163.00" y1="281.64" y2="336.48" stroke="#BB491B" stroke-width="3" stroke-dasharray="none"/>
+<line x1="163.00" x2="190.00" y1="336.48" y2="394.19" stroke="#BB491B" stroke-width="3" stroke-dasharray="none"/>
+<line x1="190.00" x2="217.00" y1="394.19" y2="417.87" stroke="#BB491B" stroke-width="3" stroke-dasharray="none"/>
+<line x1="217.00" x2="244.00" y1="417.87" y2="424.00" stroke="#BB491B" stroke-width="3" stroke-dasharray="none"/>
+<line x1="244.00" x2="271.00" y1="424.00" y2="426.46" stroke="#BB491B" stroke-width="3" stroke-dasharray="none"/>
+<line x1="271.00" x2="298.00" y1="426.46" y2="429.48" stroke="#BB491B" stroke-width="3" stroke-dasharray="none"/>
+<line x1="298.00" x2="325.00" y1="429.48" y2="430.29" stroke="#BB491B" stroke-width="3" stroke-dasharray="none"/>
+<line x1="325.00" x2="352.00" y1="430.29" y2="430.05" stroke="#BB491B" stroke-width="3" stroke-dasharray="none"/>
+<line x1="352.00" x2="379.00" y1="430.05" y2="432.44" stroke="#BB491B" stroke-width="3" stroke-dasharray="none"/>
+<line x1="379.00" x2="406.00" y1="432.44" y2="428.46" stroke="#BB491B" stroke-width="3" stroke-dasharray="none"/>
+<line x1="406.00" x2="433.00" y1="428.46" y2="431.36" stroke="#BB491B" stroke-width="3" stroke-dasharray="none"/>
+<line x1="433.00" x2="460.00" y1="431.36" y2="432.98" stroke="#BB491B" stroke-width="3" stroke-dasharray="none"/>
+<line x1="460.00" x2="487.00" y1="432.98" y2="433.72" stroke="#BB491B" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="82" cy="285.21" r="3.6" fill="#BB491B"/>
+<circle cx="109" cy="228.13" r="3.6" fill="#BB491B"/>
+<circle cx="136" cy="281.64" r="3.6" fill="#BB491B"/>
+<circle cx="163" cy="336.48" r="3.6" fill="#BB491B"/>
+<circle cx="190" cy="394.19" r="3.6" fill="#BB491B"/>
+<circle cx="217" cy="417.87" r="3.6" fill="#BB491B"/>
+<circle cx="244" cy="424.00" r="3.6" fill="#BB491B"/>
+<circle cx="271" cy="426.46" r="3.6" fill="#BB491B"/>
+<circle cx="298" cy="429.48" r="3.6" fill="#BB491B"/>
+<circle cx="325" cy="430.29" r="3.6" fill="#BB491B"/>
+<circle cx="352" cy="430.05" r="3.6" fill="#BB491B"/>
+<circle cx="379" cy="432.44" r="3.6" fill="#BB491B"/>
+<circle cx="406" cy="428.46" r="3.6" fill="#BB491B"/>
+<circle cx="433" cy="431.36" r="3.6" fill="#BB491B"/>
+<circle cx="460" cy="432.98" r="3.6" fill="#BB491B"/>
+<circle cx="487" cy="433.72" r="3.6" fill="#BB491B"/>
+<text x="82" y="473" text-anchor="middle" font-size="14" font-weight="400" fill="#486073">0</text>
+<text x="109" y="473" text-anchor="middle" font-size="14" font-weight="400" fill="#486073">1</text>
+<text x="136" y="473" text-anchor="middle" font-size="14" font-weight="400" fill="#486073">2</text>
+<text x="163" y="473" text-anchor="middle" font-size="14" font-weight="400" fill="#486073">3</text>
+<text x="190" y="473" text-anchor="middle" font-size="14" font-weight="400" fill="#486073">4</text>
+<text x="217" y="473" text-anchor="middle" font-size="14" font-weight="400" fill="#486073">5</text>
+<text x="271" y="473" text-anchor="middle" font-size="14" font-weight="400" fill="#486073">7</text>
+<text x="325" y="473" text-anchor="middle" font-size="14" font-weight="400" fill="#486073">9</text>
+<text x="379" y="473" text-anchor="middle" font-size="14" font-weight="400" fill="#486073">11</text>
+<text x="433" y="473" text-anchor="middle" font-size="14" font-weight="400" fill="#486073">13</text>
+<text x="487" y="473" text-anchor="middle" font-size="14" font-weight="400" fill="#486073">15</text>
+<text x="82" y="507" text-anchor="start" font-size="15" font-weight="400" fill="#486073">Шаг 0 — момент первой смены</text>
+<text x="565" y="183" text-anchor="start" font-size="15" font-weight="700" fill="#486073">Период</text>
+<text x="1000" y="183" text-anchor="end" font-size="15" font-weight="700" fill="#486073">Рост MSE</text>
+<line x1="662.00" x2="662.00" y1="195.00" y2="451.00" stroke="#D7E2EA" stroke-width="1" stroke-dasharray="none"/>
+<text x="662" y="473" text-anchor="middle" font-size="14" font-weight="400" fill="#486073">0%</text>
+<line x1="737.00" x2="737.00" y1="195.00" y2="451.00" stroke="#D7E2EA" stroke-width="1" stroke-dasharray="none"/>
+<text x="737" y="473" text-anchor="middle" font-size="14" font-weight="400" fill="#486073">5%</text>
+<line x1="812.00" x2="812.00" y1="195.00" y2="451.00" stroke="#D7E2EA" stroke-width="1" stroke-dasharray="none"/>
+<text x="812" y="473" text-anchor="middle" font-size="14" font-weight="400" fill="#486073">10%</text>
+<line x1="887.00" x2="887.00" y1="195.00" y2="451.00" stroke="#D7E2EA" stroke-width="1" stroke-dasharray="none"/>
+<text x="887" y="473" text-anchor="middle" font-size="14" font-weight="400" fill="#486073">15%</text>
+<line x1="677.00" x2="677.00" y1="195.00" y2="451.00" stroke="#06715F" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="565" y="223" text-anchor="start" font-size="16" font-weight="400" fill="#102D43">20 шаг.</text>
+<line x1="667.75" x2="674.33" y1="218.00" y2="218.00" stroke="#06715F" stroke-width="3" stroke-dasharray="none"/>
+<line x1="667.75" x2="667.75" y1="212.00" y2="224.00" stroke="#06715F" stroke-width="1.8" stroke-dasharray="none"/>
+<line x1="674.33" x2="674.33" y1="212.00" y2="224.00" stroke="#06715F" stroke-width="1.8" stroke-dasharray="none"/>
+<circle cx="670.75" cy="218" r="5" fill="#06715F"/>
+<text x="1000" y="223" text-anchor="end" font-size="16" font-weight="700" fill="#06715F">+0,58%</text>
+<text x="565" y="276" text-anchor="start" font-size="16" font-weight="400" fill="#102D43">25 шаг.</text>
+<line x1="679.12" x2="691.21" y1="271.00" y2="271.00" stroke="#BB491B" stroke-width="3" stroke-dasharray="none"/>
+<line x1="679.12" x2="679.12" y1="265.00" y2="277.00" stroke="#BB491B" stroke-width="1.8" stroke-dasharray="none"/>
+<line x1="691.21" x2="691.21" y1="265.00" y2="277.00" stroke="#BB491B" stroke-width="1.8" stroke-dasharray="none"/>
+<circle cx="684.85" cy="271" r="5" fill="#BB491B"/>
+<text x="1000" y="276" text-anchor="end" font-size="16" font-weight="700" fill="#BB491B">+1,52%</text>
+<text x="565" y="329" text-anchor="start" font-size="16" font-weight="400" fill="#102D43">40 шаг.</text>
+<line x1="719.17" x2="745.59" y1="324.00" y2="324.00" stroke="#BB491B" stroke-width="3" stroke-dasharray="none"/>
+<line x1="719.17" x2="719.17" y1="318.00" y2="330.00" stroke="#BB491B" stroke-width="1.8" stroke-dasharray="none"/>
+<line x1="745.59" x2="745.59" y1="318.00" y2="330.00" stroke="#BB491B" stroke-width="1.8" stroke-dasharray="none"/>
+<circle cx="732.16" cy="324" r="5" fill="#BB491B"/>
+<text x="1000" y="329" text-anchor="end" font-size="16" font-weight="700" fill="#BB491B">+4,68%</text>
+<text x="565" y="382" text-anchor="start" font-size="16" font-weight="400" fill="#102D43">50 шаг.</text>
+<line x1="725.26" x2="751.75" y1="377.00" y2="377.00" stroke="#BB491B" stroke-width="3" stroke-dasharray="none"/>
+<line x1="725.26" x2="725.26" y1="371.00" y2="383.00" stroke="#BB491B" stroke-width="1.8" stroke-dasharray="none"/>
+<line x1="751.75" x2="751.75" y1="371.00" y2="383.00" stroke="#BB491B" stroke-width="1.8" stroke-dasharray="none"/>
+<circle cx="737.74" cy="377" r="5" fill="#BB491B"/>
+<text x="1000" y="382" text-anchor="end" font-size="16" font-weight="700" fill="#BB491B">+5,05%</text>
+<text x="565" y="435" text-anchor="start" font-size="16" font-weight="400" fill="#102D43">100 шаг.</text>
+<line x1="832.16" x2="904.05" y1="430.00" y2="430.00" stroke="#BB491B" stroke-width="3" stroke-dasharray="none"/>
+<line x1="832.16" x2="832.16" y1="424.00" y2="436.00" stroke="#BB491B" stroke-width="1.8" stroke-dasharray="none"/>
+<line x1="904.05" x2="904.05" y1="424.00" y2="436.00" stroke="#BB491B" stroke-width="1.8" stroke-dasharray="none"/>
+<circle cx="866.48" cy="430" r="5" fill="#BB491B"/>
+<text x="1000" y="435" text-anchor="end" font-size="16" font-weight="700" fill="#BB491B">+13,63%</text>
+<text x="565" y="507" text-anchor="start" font-size="15" font-weight="400" fill="#486073">Пунктир — 1%. Отрезки — 95%-е интервалы.</text>
+<line x1="35.00" x2="1005.00" y1="540.00" y2="540.00" stroke="#D7E2EA" stroke-width="1" stroke-dasharray="none"/>
+<text x="35" y="578" text-anchor="start" font-size="22" font-weight="700" fill="#102D43">После долгого покоя W включал ускорение позже.</text>
+<text x="35" y="610" text-anchor="start" font-size="16" font-weight="400" fill="#486073">При первой смене медиана времени до веса быстрой памяти выше 75% выросла с 3 до 4 шагов.</text>
+<text x="35" y="636" text-anchor="start" font-size="16" font-weight="400" fill="#486073">При повторных сменах каждые 20 шагов медиана у обеих моделей составила один шаг.</text>
+</g>
+</svg>
