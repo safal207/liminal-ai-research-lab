@@ -1,0 +1,35 @@
+name: EXP-015W.1 offline viewer
+on:
+  push:
+    branches: [research/exp015w1-memory-replay]
+    paths:
+      - .github/workflows/exp015w1-viewer.yml
+      - experiments/replay/**
+      - results/exp015w1/partition.csv
+      - results/exp015w1/manifest.csv.gz
+      - results/exp015w1/detail/*.jsonl.gz
+permissions:
+  contents: read
+jobs:
+  viewer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12.16"
+      - name: Build from the portable journal and verify in Chrome
+        run: |
+          python -B experiments/replay/build.py LIMINAL-Replay.html
+          sha256sum LIMINAL-Replay.html
+          python -m pip install --only-binary=:all: playwright==1.56.0
+          python -B experiments/replay/test_viewer.py LIMINAL-Replay.html
+      - uses: actions/upload-artifact@v6
+        with:
+          name: exp015w1-offline
+          path: LIMINAL-Replay.html
+          retention-days: 7
+          if-no-files-found: error

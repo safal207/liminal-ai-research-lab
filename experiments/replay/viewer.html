@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>LIMINAL · Как память меняет решение</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#15252c;--sub:#4c6168;--line:#d7e0dc;--v:#007465;--w:#91400b;--green:#00675a;--blue:#314e8c;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+body{margin:0;color:var(--ink);background:#f2f5f2;font:15px/1.5 system-ui,-apple-system,Arial,sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+main{width:min(1110px,94%);margin:auto;padding:23px 0 42px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,4vw,47px);letter-spacing:-.043em;font-weight:690;line-height:1.13}
+h2{font-size:21px;letter-spacing:-.025em;line-height:1.2}
+h3{font-size:16px;letter-spacing:-.01em}
+p{color:var(--sub)}
+button,select{font:inherit;cursor:pointer;color:var(--ink);border:1px solid var(--line);border-radius:8px;background:white;padding:8px 13px;font-size:14px;font-weight:590;min-height:40px}
+button:hover,select:hover{border-color:var(--v);color:var(--v)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #228dce;outline-offset:3px}
+button:disabled{opacity:.42;cursor:default}
+button[aria-pressed=true],.solid{background:#163b3a;color:white;border-color:#163b3a}
+.solid:hover,button[aria-pressed=true]:hover{background:#205250;color:white}
+nav,.flex,.row,.top,.tap,.brand,.legend,.axis,.line,.chips{display:flex;align-items:center;gap:12px}
+.brand{font-weight:770;font-size:15px;letter-spacing:.13em}
+.top,.row,.line,.axis{justify-content:space-between}
+.top{border-bottom:1px solid #cdd7d3;padding-bottom:15px}
+.top small,.micro{font:600 12px/1.45 var(--mono);letter-spacing:.045em;color:var(--sub)}
+.top small{letter-spacing:.025em}
+header{margin:23px 0 19px}
+header p{margin-top:8px}
+nav,.tap,.chips{gap:5px;flex-wrap:wrap}
+nav button,.tap button{min-height:37px;font-size:13px;border:0;background:transparent}
+nav,.tap{padding:4px;background:#e4ebe7;border-radius:12px}
+.card{background:#fff;border:1px solid var(--line);padding:21px;border-radius:16px;min-width:0}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.stack>*{min-width:0}
+.two{display:grid;grid-template-columns:1.18fr 1fr;gap:14px;align-items:stretch}
+#stepName{font:675 31px/1.2 var(--mono);letter-spacing:-.04em}
+#phase{font-size:13px;background:#eff3ef;color:var(--sub);padding:6px 10px;border-radius:7px}
+#scrub{width:100%;margin:16px 0 0;accent-color:var(--green);cursor:pointer}
+.axis{color:#53696b;font:12px var(--mono)}
+.axis>span:nth-child(2){text-align:center;flex:1}
+.chips{margin-top:13px}
+.chips>button,#again{padding:5px 10px;font-size:13px;min-height:33px}
+.teller{background:#133c3a;color:white;border-radius:14px;padding:18px 22px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.teller div:first-child{font:600 13px var(--mono);letter-spacing:.07em;color:#9bebd9}
+.teller p{color:#e4f4ed;margin-top:3px}
+.v{color:var(--v)}.w{color:var(--w)}
+#votes{display:grid;grid-template-columns:repeat(3,1fr);margin:17px 0;gap:7px}
+.vote{border-radius:9px;padding:10px 11px;background:#f0f3f5}
+.vote.fast{background:#e5f5ee}
+.vote b{display:block;color:#36505b;margin:3px 0}
+.vote.fast b{color:var(--v)}
+.vote small{display:block;font:12px var(--mono);color:var(--sub)}
+.vote span{font-size:13px}
+.mini{font-size:13px;color:var(--sub)}
+.line{padding:10px 0;border-top:1px solid #e6ebe7}
+.line strong{font:650 16px var(--mono)}
+.line span{font-size:14px}
+.legend{gap:14px;font-size:13px;font-weight:600;flex-wrap:wrap}
+.legend i{display:inline-block;width:11px;height:11px;background:currentColor;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.bars{margin:6px 0 17px}
+.scale{height:9px;background:#e8eeed;border-radius:6px;overflow:hidden}
+.scale i{display:block;background:currentColor;height:100%;border-radius:6px}
+.bars .line{border-top:none;padding-bottom:5px}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+td,th{text-align:right;border-bottom:1px solid #e5eae7;padding:9px 5px}
+th{font-size:12px;color:var(--sub);font-weight:570}
+td{font:14px var(--mono)}
+td:first-child,th:first-child{text-align:left;font-family:inherit}
+.scroll{overflow:auto}
+.sep{padding-top:12px}
+#chart{display:block;width:100%;height:166px;margin-top:6px;cursor:crosshair;touch-action:pan-y}
+details{border-top:1px solid var(--line);padding:14px 0 0}
+summary{font-size:15px;font-weight:610;cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 var(--mono);background:#eff3f0;padding:14px;border-radius:12px}
+footer{font-size:12px;color:var(--sub);margin-top:22px;line-height:1.75;overflow-wrap:anywhere}
+code{font:12px var(--mono)}
+#hint{font-weight:600}
+#net{font-size:34px;font-weight:680;letter-spacing:-.025em}
+#splitRows{margin:20px 0;display:grid;gap:17px}
+#splitRows .row strong{font:600 16px var(--mono)}
+.pos{color:#a24513}.neg{color:#00725e}
+#context{line-height:1.6;max-width:820px}
+#controls button{font-size:20px;line-height:1}
+#controls{gap:5px}
+#controls input{font:600 15px var(--mono);border:1px solid var(--line);border-radius:8px;padding:9px 6px;width:78px;text-align:center;background:white;color:var(--ink);height:40px}
+#cases{max-width:100%}
+@media(max-width:780px){
+main{padding-top:14px;width:94%}.two{grid-template-columns:1fr}.top,header,.row,.flex{flex-wrap:wrap;gap:10px}.top .brand{width:100%;justify-content:space-between}nav{width:100%}nav button{flex:1}
+header{margin:18px 0 14px}header p{font-size:14px}h2{font-size:19px}
+.card{padding:15px}.stack,.two{gap:11px}.teller{padding:15px;gap:8px;grid-template-columns:1fr}
+#phase{order:3}#controls{margin-left:auto}#stepName{font-size:26px}
+.tap button{padding:6px 10px}.vote{padding:9px 7px}.vote span{font-size:12px}.vote b{font-size:14px}
+.line span{font-size:13px}.line strong{font-size:14px}select{font-size:13px}#chart{height:145px}
+#votes{gap:4px}#controls button{padding:8px 12px}
+}
+@media(max-width:385px){.top small{font-size:11px}.brand{font-size:14px}nav button{font-size:12px;padding:7px 4px}#votes{grid-template-columns:1fr}.vote{display:flex;align-items:center;justify-content:space-between}.vote b{margin:0}.axis{font-size:11px}}
+</style>
+<main>
+<div class="top">
+<div class="brand"><div class="flex"><svg aria-hidden="true" width="32" height="28" viewBox="0 0 32 28"><path d="M2 23V13L11 5v10l10-9v10l9-8v10l-8 7" fill="none" stroke="#006756" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/></svg>LIMINAL</div><small>EXP-015W.1</small></div>
+<nav aria-label="Режим просмотра"><button id="solo" aria-pressed="true">Один прогон</button><button id="all" aria-pressed="false">160 траекторий</button></nav>
+</div>
+<header><h1>Как память меняет решение</h1><p id="subtitle">Три наблюдателя голосуют. Модель V предлагает долю быстрой памяти. Модель W учитывает прошлые ошибки.</p></header>
+<section id="single" class="stack">
+<div class="card">
+<div class="row"><div class="flex"><h2 id="stepName"></h2><span id="phase"></span></div>
+<div class="flex" id="controls"><button id="prev" aria-label="Предыдущий шаг">←</button><input id="jump" type="number" step="1" min="100" max="1199" aria-label="Номер шага"><button id="next" aria-label="Следующий шаг">→</button></div></div>
+<input id="scrub" aria-label="Шаг в журнале" type="range" min="100" max="1199" value="402" step="1">
+<div class="axis"><span>100</span><span>p20 · original · seed 259000</span><span>1199</span></div>
+<div class="row"><div class="chips" id="marks"><button data-at="400">400 · смена</button><button data-at="401">401 · сброс</button><button data-at="402">402 · блокировка</button><button data-at="403">403 · ускорение</button></div>
+<div class="tap" style="margin-top:13px"><button id="before" aria-pressed="false">До ответа</button><button id="after" aria-pressed="true">После ответа</button></div></div>
+</div>
+<div class="teller" aria-live="polite"><div id="stamp"></div><div><h3 id="reason"></h3><p id="explain"></p></div></div>
+<div class="two">
+<div class="card"><h2>Как выбрали скорость</h2><div id="votes"></div>
+<div class="line"><span>Доверие до прогноза</span><strong id="trust"></strong></div>
+<p class="mini">При доверии от 0,0625 модель W принимает всю предложенную долю. Ниже порога она уменьшает её пропорционально.</p>
+<div class="bars" id="weights"></div>
+<p id="mix" class="mini"></p>
+</div>
+<div class="card"><div class="row"><h2>Сравнение прогнозов</h2><span class="micro" id="timing"></span></div>
+<div class="scroll"><table><thead><tr><th>Вариант</th><th>Прогноз</th><th>Квадрат ошибки</th></tr></thead><tbody id="pred"></tbody></table></div>
+<div class="sep" id="response"><div class="line"><span>Ответ среды</span><strong id="target"></strong></div><div class="line"><span>Разница ошибок W − V</span><strong id="difference"></strong></div>
+<div class="line"><span>Доверие к следующему шагу</span><strong id="updated"></strong></div>
+<p class="mini" id="why"></p></div>
+<div id="covered" hidden class="sep"><p>Решение принято. Ответ среды ещё скрыт.</p><button class="solid" id="reveal" style="margin-top:13px">Показать ответ</button></div>
+</div>
+</div>
+<div class="card">
+<div class="row"><h2>Доля быстрой памяти</h2><div class="legend"><span class="v"><i></i>Предложение V</span><span class="w"><i></i>Решение W</span></div></div>
+<canvas id="chart" role="img" aria-label="Доли быстрой памяти у V и W по соседним шагам"></canvas>
+<p class="mini">Нажми на столбец, чтобы открыть шаг. Также можно выбрать шаг стрелками ← и →.</p>
+</div>
+<div class="card stack">
+<details><summary>Вход и память восьми каналов</summary><p class="mini sep">Прочерк означает, что измерение скрыто. Веса показывают вклад каналов в прогноз базовой и быстрой памяти.</p>
+<div class="scroll"><table><thead><tr><th>Канал</th><th>Вход</th><th>Память B</th><th>Память F</th><th>Вес B</th><th>Вес F</th></tr></thead><tbody id="sensor"></tbody></table></div></details>
+<details><summary id="rawTitle">Исходные события JSONL</summary><pre id="json"></pre><button id="download">Скачать 2 200 строк JSONL</button><p class="mini sep">Компактный журнал W.1. У трёх ответов последние разряды отличаются от первоначального экспорта W из-за округления. Все решения совпадают.</p></details>
+</div>
+</section>
+<section id="many" hidden class="stack">
+<div class="card stack"><div class="row"><h2>На каких шагах менялась ошибка</h2>
+<select id="cases" aria-label="Среда и окно"><option value="p20 first">Первая смена · p20</option><option value="p20 repeat_loss">Повторные смены · p20</option><option value="p20 quiet">Спокойные участки · p20</option><option value="p20 full">Весь прогон · p20</option><option value="stable full">Стабильная среда · весь прогон</option><option value="stable quiet">Стабильная среда · края прогона</option></select></div>
+<div><div id="net"></div><p id="total"></p></div>
+<div id="splitRows"></div>
+<p id="context"></p>
+<p class="mini">Длина полосы показывает абсолютную величину вклада в пределах выбранного окна. Плюс означает, что W ошибалась сильнее V, минус — слабее. Знак сохраняется при сложении вкладов.</p>
+</div>
+<div class="card"><h2>Частота и результат</h2><div class="scroll sep"><table><thead><tr><th>Решение W</th><th>Шагов</th><th>Траекторий</th><th>Помогло</th><th>Равно</th><th>Навредило</th></tr></thead><tbody id="counts"></tbody></table></div><p class="mini sep">Счёт ведётся по шагам. Одна траектория может попасть в несколько строк. Для равенства принят допуск 10⁻¹². Это описательное разбиение прежней выборки W после основной проверки.</p></div>
+</section>
+<footer>Синтетическая среда · исходный контраст · 100 шагов разогрева · 1 100 решений на прогон. Все данные встроены в файл. Просмотр работает без интернета.<br>SHA-256 компактного журнала &nbsp;<code>@@SHA@@</code></footer>
+</main>
+<script type="application/x-ndjson" id="log">@@RAW@@</script>
+<script type="application/json" id="signals">@@SENSORS@@</script>
+<script type="application/json" id="table">@@TABLE@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const source=$('log').textContent, logs=source.trimEnd().split('\n').map(s=>JSON.parse(s));
+const input=JSON.parse($('signals').textContent), groups=JSON.parse($('table').textContent);
+const put=(key,value)=>$(key).textContent=value;
+const fmt=(x,n=4)=>x==null?'—':Number(x).toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n});
+const signed=(x,n=4)=>((x>0)?'+':(x<0?'−':''))+fmt(Math.abs(x),n);
+const pct=x=>x===0?'0%':x===1?'100%':x<.00005?'<0,01%':x>.99995?'>99,99%':fmt(100*x,2)+'%';
+const score=x=>Math.abs(x)>0&&Math.abs(x)<.000005?x.toExponential(2).replace('.',','):fmt(x,5);
+const tone=x=>x>1e-12?'pos':x< -1e-12?'neg':'';
+const pressed=(el,y)=>el.setAttribute('aria-pressed',String(y));
+const rows=cells=>'<tr>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>';
+let k=402,after=true,xscale={};
+function phase(t){
+ if(t<400||t>=800)return 'Спокойный участок';
+ const c=Math.floor((t-400)/20)+1,dist=(t-400)%20;
+ return 'Смена №'+c+' · '+(dist?'+'+dist+' шаг.':'начало');
+}
+function chart(){
+ if($('single').hidden)return;
+ const el=$('chart'),w=el.clientWidth,h=el.clientHeight;
+ const canvas=el.getContext('2d'),dpr=window.devicePixelRatio||1;
+ el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);canvas.scale(dpr,dpr);
+ const n=w>720?23:w>420?13:7, sub=after?Math.floor(n/2):n-1;
+ const start=after?Math.min(1200-n,Math.max(100,k-sub)):Math.max(100,k-sub);
+ const cols=after?n:k-start+1,dx=(w-51)/n,top=13,low=h-28;
+ xscale={start,dx,cols};
+ canvas.fillStyle='#e7efec';canvas.fillRect(44+(k-start)*dx,1,dx,h-2);
+ canvas.font='12px system-ui';canvas.textAlign='right';
+ for(const p of [0,.5,1]){
+  const y=low-p*(low-top);
+  canvas.fillStyle='#546973';canvas.fillText((p*100)+'%',37,y+4);
+  canvas.fillStyle='#d5dfda';canvas.fillRect(44,y,w-47,1);
+ }
+ canvas.textAlign='center';
+ for(let i=0;i<cols;i++){
+  const t=start+i,d=logs[(t-100)*2],x=44+(i+.5)*dx;
+  for(const [j,v] of [d.v_fast_weight,d.w_fast_weight].entries()){
+   canvas.fillStyle=j?'#ac4c12':'#008272';
+   const height=(low-top)*v;
+   if(height)canvas.fillRect(x+(j?.035:-.31)*dx,low-height,.27*dx,height);
+   else canvas.fillRect(x+(j?.035:-.31)*dx,low-1,.27*dx,2);
+  }
+  canvas.font=(t===k?'bold ':'')+'12px system-ui';canvas.fillStyle=t===k?'#143b37':'#53686e';
+  canvas.fillText(String(t),x,h-7);
+ }
+}
+function render(){
+ const idx=k-100,d=logs[2*idx],a=logs[2*idx+1],s=input[idx],v=d.v_fast_weight,w=d.w_fast_weight;
+ const veto=v===1&&w===0&&Object.values(d.votes).every(x=>x==='fast');
+ const diff=a.squared_error.W-a.squared_error.V;
+ put('stepName','Шаг '+k);put('phase',phase(k));
+ $('scrub').value=$('jump').value=k;
+ $('prev').disabled=k===100;$('next').disabled=k===1199;
+ for(const el of document.querySelectorAll('[data-at]'))pressed(el,+el.dataset.at===k);
+ pressed($('before'),!after);pressed($('after'),after);
+ put('stamp',k>=400&&k<800&&((k-400)%20)<16?String((k-400)%20+1).padStart(2,'0')+' / 16':'p20');
+ let reason=veto?'Все трое за ускорение. W оставляет базовый прогноз.':v===0?'V выбирает базовую память.':w===v?'W принимает предложение V.':!w?'W полностью блокирует ускорение.':'W частично снижает долю быстрой памяти.';
+ let detail=after?(diff>1e-12?'На этом шаге прогноз V оказался точнее.':diff< -1e-12?'На этом шаге прогноз W оказался точнее.':'Квадраты ошибок совпали с точностью до 10⁻¹².'):'Ответ среды появится после прогноза. На выбор W влияет доверие, накопленное до этого шага.';
+ if(k===401)detail=after?'Базовый прогноз оказался точнее быстрого. Доверие упало с 0,00871 до нуля. Это повлияет на шаг 402.':'Доверие ниже порога. Из предложенных 100% быстрой памяти модель W оставляет 13,93%.';
+ if(k===402)detail=after?'На шаге 401 доверие обнулилось. Теперь быстрый прогноз ближе к ответу среды. Доверие выросло до 0,19756 и повлияет на шаг 403.':'На шаге 401 доверие обнулилось. Правило W требует положительного доверия, даже когда все три голоса за ускорение.';
+ if(k===403)detail='После ответа на шаге 402 доверие превысило порог 0,0625. Теперь обе модели полностью используют быструю память.';
+ put('reason',reason);put('explain',detail);
+ const labels={inner:'Внутренний',external:'Внешний',boundary:'На границе'};
+ $('votes').innerHTML=Object.entries(labels).map(([id,label])=>{
+  const fast=d.votes[id]==='fast';
+  return '<div class="vote '+(fast?'fast':'')+'"><span>'+label+'</span><b>'+(fast?'Быстрая':'Базовая')+'</b><small>'+score(s[5][id])+'</small></div>';
+ }).join('');
+ put('trust',score(d.trust_before));
+ $('weights').innerHTML=[[v,'v','V предлагает'],[w,'w','W использует']].map(([n,cls,label])=>
+ '<div class="'+cls+'"><div class="line"><span>'+label+'</span><strong>'+pct(n)+'</strong></div><div class="scale"><i style="width:'+100*n+'%"></i></div></div>').join('');
+ put('mix','Итоговый прогноз W использует '+pct(1-w)+' базовой и '+pct(w)+' быстрой памяти.');
+ put('timing',after?'ПОСЛЕ ОТВЕТА':'ДО ОТВЕТА');
+ $('pred').innerHTML=Object.entries({base:'Базовая B',fast:'Быстрая F',V:'Предложение V',W:'Решение W'}).map(([id,name])=>
+ rows([name,score(d.forecast[id]),after?score(a.squared_error[id]):'—'])).join('');
+ $('covered').hidden=after;$('response').hidden=!after;
+ put('target',after?score(a.target):'');put('updated',after?score(a.trust_after):'');
+ put('difference',after?(Math.abs(diff)<1e-12?'0':(diff>0?'+':'−')+score(Math.abs(diff))):'');
+ $('difference').className=tone(diff);
+ put('why',after?'W переносит 95% прошлого доверия и прибавляет разницу ошибок B и V с ограничением от −1 до +1. На этом шаге вклад равен '+signed(a.credit,5)+'. Результат ограничен диапазоном от 0 до 4.':'');
+ $('sensor').innerHTML=Array.from({length:8},(_,j)=>rows([j+1,...s.slice(0,5).map((a,i)=>i>2?pct(a[j]):score(a[j]))])).join('');
+ put('rawTitle',after?'События JSONL · строки '+(idx*2+1)+' и '+(idx*2+2):'Решение JSONL · строка '+(idx*2+1));
+ put('json',(after?[d,a]:[d]).map(x=>JSON.stringify(x,null,2)).join('\n\n'));
+ $('download').hidden=!after;chart();
+}
+function go(num){
+ if(!Number.isFinite(num))num=k;
+ k=Math.max(100,Math.min(1199,Math.round(num)));render();
+}
+function change(show){after=show;render()}
+$('chart').onclick=e=>{
+ const i=Math.floor((e.offsetX-44)/xscale.dx);
+ if(i>=0&&i<xscale.cols)go(xscale.start+i);
+};
+$('prev').onclick=()=>go(k-1);$('next').onclick=()=>go(k+1);
+$('scrub').oninput=e=>go(Number(e.target.value));
+$('jump').onchange=e=>go(e.target.valueAsNumber);
+$('jump').onkeydown=e=>{if(e.key==='Enter')go(e.currentTarget.valueAsNumber)};
+for(const el of document.querySelectorAll('[data-at]'))el.onclick=()=>go(Number(el.dataset.at));
+$('before').onclick=()=>change(false);$('after').onclick=$('reveal').onclick=()=>change(true);
+document.addEventListener('keydown',e=>{
+ if($('single').hidden||e.target.matches('input,select')||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(k+(e.key==='ArrowRight'?1:-1))}
+});
+window.addEventListener('resize',chart);
+$('download').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([source],{type:'application/x-ndjson'}));
+ link.download='EXP-015W.p20.original.259000.jsonl';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+};
+const names={veto:'Полная блокировка при единогласии и V = 100%',other_zero:'Остальные полные блокировки',partial:'Частичное замедление',unchanged:'Без изменения доли'};
+const notes={
+ 'p20 first':'В первые 16 шагов после первой смены на частичное замедление пришлось 62,24% чистой прибавки к ошибке. Эпизоды типа шага 402 дали 5,29%. Всего таких эпизодов было девять на семи траекториях.',
+ 'p20 repeat_loss':'По 16 шагов после каждой из 19 повторных смен. На остальные полные блокировки пришлось 87,05% чистой прибавки к ошибке. Строгий случай, как на шаге 402, встретился один раз.',
+ 'p20 quiet':'На шагах 100–399 и 800–1199 все три вида ограничения вместе уменьшили ошибку. На частичное замедление пришлось 65,03% чистого выигрыша.',
+ 'p20 full':'Все 1 100 шагов после разогрева. Включены и промежутки между 16-шаговыми окнами. Частичное замедление в сумме помогло, но его выигрыш оказался меньше потерь при полной блокировке.',
+ 'stable full':'В этом режиме смен нет. На частичное замедление пришлось 62,37% чистого выигрыша W у V. Это доля разницы в ошибках, а не процент роста точности.',
+ 'stable quiet':'Для сопоставимости с p20 взяты шаги 100–399 и 800–1199 стабильной среды. Все три вида ограничения снизили сумму квадратов ошибок.'
+};
+function aggregate(){
+ const key=$('cases').value, data=groups.filter(r=>r.mode+' '+r.window===key), net=+data[0].window_w_minus_v;
+ const scale=Math.max(...data.map(x=>Math.abs(+x.w_minus_v)));
+ put('net',signed(net,3));$('net').className=tone(net);
+ put('total','Разница сумм квадратов ошибок W − V за '+fmt(data.reduce((s,r)=>s+Number(r.steps),0),0)+' шагов. '+(net>0?'Меньше ошибка у V.':'Меньше ошибка у W.'));
+ $('splitRows').innerHTML=data.filter(r=>r.group!=='unchanged').map(r=>{
+  const x=+r.w_minus_v;
+  return '<div><div class="row"><span>'+names[r.group]+'</span><strong class="'+tone(x)+'">'+signed(x,3)+'</strong></div><div style="margin-top:7px" class="scale '+tone(x)+'"><i style="width:'+Math.abs(x)*100/scale+'%"></i></div></div>';
+ }).join('');
+ put('context',notes[key]);
+ $('counts').innerHTML=data.map(r=>rows([names[r.group],...[r.steps,r.active_seeds,r.helped,r.tied,r.hurt].map(x=>fmt(x,0))])).join('');
+}
+function tab(multi){
+ $('single').hidden=multi;$('many').hidden=!multi;
+ pressed($('solo'),!multi);pressed($('all'),multi);
+ put('subtitle',multi?'Одни и те же 160 начальных состояний в каждом условии. Сравнение W и V на одинаковых входах.':'Три наблюдателя голосуют. Модель V предлагает долю быстрой памяти. Модель W учитывает прошлые ошибки.');
+ if(multi)aggregate();else render();
+}
+$('all').onclick=()=>tab(true);$('solo').onclick=()=>tab(false);$('cases').onchange=aggregate;
+render();
+</script>
+</html>
