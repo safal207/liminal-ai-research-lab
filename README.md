@@ -1,5 +1,26 @@
 # LIMINAL AI Research Lab
 
+Temporal memory and graph learning under regime shifts. Reproducible synthetic experiments with Transformers, ablations and negative results.
+
+**[EXP-014](results/exp014/README.md)** — Across 12 synthetic scenarios, a link relevance input reduced mean normalized MSE by 3.79% versus a small Transformer and by 3.41% on new trajectories without retraining. Some stress tests worsened. Language transfer remains untested here.
+
+## Quick check
+
+Audit stored files, paired runs and aggregate scores without retraining.
+
+```sh
+python -m pip install -r requirements.txt
+OPENBLAS_NUM_THREADS=1 python audit014.py
+```
+
+[Selected experiment](research.json) · [Citation](CITATION.cff) · [Agent guide](AGENTS.md) · [Related project — AtomicGPT Lab](https://github.com/safal207/atomic-gpt-lab)
+
+Separate research on PR branches — [LIMINALGPT MiniGPT archive](https://github.com/safal207/liminal-ai-research-lab/pull/16) and [EXP-017 memory routing](https://github.com/safal207/liminal-ai-research-lab/pull/18). Those files are outside this snapshot.
+No license is specified. Please contact the author before reuse.
+
+<details>
+<summary>Журнал и инструкции на русском</summary>
+
 Изолированный репозиторий воспроизводимых вычислительных экспериментов: временная память, графы опыта, скрытые состояния, нечёткие оценки. Не является обученной LLM.
 
 ## Воспроизведение
@@ -22,7 +43,7 @@ jupyter lab
 
 Точный результат EXP-004: `results/exp004/`; данные ранних опытов — в исполненных ноутбуках. Не удалять отрицательные результаты. Не смешивать гипотезы с измерениями. Следующий запланированный опыт: EXP-005, фрактальная память (сравнить с плоской при сопоставимом бюджете).
 
-Статус: частный исследовательский репозиторий. Лицензия пока не назначена. Все выводы ограничены синтетическими средами.
+Статус: публичный исследовательский репозиторий. Лицензия пока не назначена. Все выводы ограничены синтетическими средами.
 
 ## Экспорт сырых данных EXP-004
 
@@ -77,3 +98,5 @@ python scripts/export_exp004.py
 ## EXP-015 — пластичность связей
 
 [Сводка EXP-013–015 и повторные запуски](results/EXP-013-015-INDEX.md). В сводке отдельно отмечены подтверждённые результаты, недостающие исходники GNN и гипотеза EXP-015H.
+
+</details>

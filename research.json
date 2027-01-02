@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/safal207/liminal-ai-research-lab",
+  "related": "https://github.com/safal207/atomic-gpt-lab",
+  "license": null,
+  "scope": "selected synthetic experiment",
+  "experiments": [
+    {
+      "id": "EXP-014",
+      "source": "experiments/train014.py",
+      "evidence": "results/exp014/README.md",
+      "revision": "2858d5fdaeb03b69ea79af22a0df9b15481215db",
+      "commands": [
+        "OPENBLAS_NUM_THREADS=1 python audit014.py"
+      ],
+      "finding": "Across 12 synthetic scenarios, a link relevance input reduced mean normalized MSE by 3.79% versus a small Transformer and by 3.41% on new trajectories without retraining. Some stress tests worsened. Language transfer remains untested here."
+    }
+  ]
+}
